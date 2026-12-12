@@ -1,89 +1,444 @@
-import { Compass } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router';
+import { ArrowRight, Compass, MapPin, Search } from 'lucide-react';
 import Section from '../ui/Section';
 import { Heading } from '../ui/Heading';
 import { Text } from '../ui/Text';
-import { Card, CardContent } from '@bettergov/kapwa/card';
+import {
+  BARANGAYS,
+  BARANGAY_NOTES,
+  type Barangay,
+  type CaloocanZone,
+} from '../../data/barangays';
+import {
+  CALOOCAN_MAP_VIEWBOX,
+  NORTH_CALOOCAN_PATH,
+  SOUTH_CALOOCAN_PATH,
+} from '../../data/caloocanMap';
+import { cn } from '../../lib/utils';
 
-interface ZoneInfo {
-  name: string;
-  accentClass: string;
-  barangays: string;
-  hospital: string;
+const STORAGE_KEY = 'bettercaloocan.area';
+
+const HOSPITAL: Record<CaloocanZone, string> = {
+  South: 'Caloocan City Medical Center',
+  North: 'Caloocan City North Medical Center (Camarin)',
+};
+
+const POPULATION_2024: Record<CaloocanZone, number> = {
+  South: BARANGAY_NOTES.southPopulation2024,
+  North: BARANGAY_NOTES.northPopulation2024,
+};
+
+const DISTRICT_LABEL: Record<Barangay['district'], string> = {
+  1: '1st District',
+  2: '2nd District',
+  3: '3rd District',
+};
+
+interface Area {
+  zone: CaloocanZone;
+  /** Set when the visitor looked up their barangay number. */
+  barangay?: string;
 }
 
-const ZONES: ZoneInfo[] = [
-  {
-    name: 'South Caloocan',
-    accentClass: 'border-secondary-500',
-    barangays: 'Brgy. 1–4, 77–85, 132–164…',
-    hospital: 'Caloocan City Medical Center',
-  },
-  {
-    name: 'North Caloocan',
-    accentClass: 'border-success-500',
-    barangays: 'Brgy. 165–175, 177, 178–188…',
-    hospital: 'Caloocan City North Medical Center',
-  },
-];
+/** "1–164" style ranges from the barangay numbers of one zone. */
+function zoneRanges(zone: CaloocanZone): string {
+  const numbers = [
+    ...new Set(
+      BARANGAYS.filter(b => b.zone === zone).map(b =>
+        parseInt(b.number.split('-')[0], 10)
+      )
+    ),
+  ].sort((a, b) => a - b);
+  const ranges: string[] = [];
+  let start = numbers[0];
+  for (let i = 1; i <= numbers.length; i++) {
+    if (numbers[i] !== numbers[i - 1] + 1) {
+      const end = numbers[i - 1];
+      ranges.push(start === end ? `${start}` : `${start}–${end}`);
+      start = numbers[i];
+    }
+  }
+  return ranges.join(', ');
+}
+
+function zoneDistricts(zone: CaloocanZone): Barangay['district'][] {
+  return [
+    ...new Set(BARANGAYS.filter(b => b.zone === zone).map(b => b.district)),
+  ].sort();
+}
+
+const ZONE_FACTS = (['South', 'North'] as const).map(zone => ({
+  zone,
+  ranges: zoneRanges(zone),
+  count: BARANGAYS.filter(b => b.zone === zone).length,
+  districts: zoneDistricts(zone),
+}));
+
+/** Accepts "171", "Brgy 171", "176 c", "176-C". */
+function normalizeBarangay(input: string): string {
+  return input
+    .trim()
+    .toUpperCase()
+    .replace(/^(BARANGAY|BRGY\.?)\s*/, '')
+    .replace(/\s*-?\s*([A-F])$/, '-$1')
+    .replace(/\s+/g, '');
+}
+
+function loadArea(): Area | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Area;
+    return parsed.zone === 'North' || parsed.zone === 'South' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function ZoneSelectorSection() {
+  const [area, setArea] = useState<Area | null>(loadArea);
+  const [query, setQuery] = useState('');
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const inputId = useId();
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  // On small screens the result sits below the map; bring it into view.
+  const revealResult = () =>
+    requestAnimationFrame(() => {
+      if (window.matchMedia('(max-width: 767px)').matches) {
+        resultRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+        });
+      }
+    });
+
+  useEffect(() => {
+    try {
+      if (area) localStorage.setItem(STORAGE_KEY, JSON.stringify(area));
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Storage can be unavailable (private mode); the picker still works.
+    }
+  }, [area]);
+
+  const chooseZone = (zone: CaloocanZone) => {
+    setArea({ zone });
+    setLookupError(null);
+    revealResult();
+  };
+
+  const lookUp = (e: React.FormEvent) => {
+    e.preventDefault();
+    const number = normalizeBarangay(query);
+    if (!number) return;
+    const match = BARANGAYS.find(b => b.number === number);
+    if (match) {
+      setArea({ zone: match.zone, barangay: match.number });
+      setLookupError(null);
+    } else if (number === '176') {
+      setLookupError(
+        `Barangay 176 was split into ${BARANGAY_NOTES.splitBarangay.into.join(
+          ', '
+        )} on ${BARANGAY_NOTES.splitBarangay.date}. Try your new number, e.g. 176-A.`
+      );
+    } else {
+      setLookupError(
+        `We couldn't find Barangay ${number}. Caloocan's barangays are numbered 1 to 188.`
+      );
+    }
+  };
+
+  const barangay = area?.barangay
+    ? BARANGAYS.find(b => b.number === area.barangay)
+    : undefined;
+  const facts = area ? ZONE_FACTS.find(f => f.zone === area.zone)! : null;
+
   return (
-    <Section tint="accent">
-      <div className="flex items-center gap-2 mb-1">
+    <Section tint="white">
+      <div className="mb-1 flex items-center gap-2">
         <Compass className="h-5 w-5 text-primary-500" />
         <Text
           size="sm"
           transform="uppercase"
-          className="tracking-wide text-gray-500 mb-0"
+          className="mb-0 tracking-wide text-gray-500"
         >
-          04 &mdash; Find your side of the city
+          03 &mdash; Find your side of the city
         </Text>
       </div>
       <Heading level={2}>Which Caloocan Are You In?</Heading>
-      <Text className="text-gray-600 mb-6 max-w-2xl">
-        Caloocan is split into two areas that don&rsquo;t even share a border
-        &mdash; Quezon City sits in between them. Pick your side to see
-        what&rsquo;s nearby.
+      <Text className="mb-6 max-w-2xl text-gray-600">
+        Caloocan is split into two areas that don&rsquo;t share a border &mdash;
+        part of Quezon City sits in between. Tap your side of the map or type
+        your barangay number.
       </Text>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {ZONES.map(zone => (
-          <Card
-            key={zone.name}
-            className={`border-t-4 ${zone.accentClass} bg-white transition-all duration-200 hover:shadow-lg`}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Step 1a: the map */}
+        <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
+          <svg
+            viewBox={CALOOCAN_MAP_VIEWBOX}
+            className="mx-auto block w-full max-w-sm"
+            role="group"
+            aria-label="Map of Caloocan. Choose North or South."
           >
-            <CardContent className="p-6">
-              <h3 className="text-lg font-semibold text-gray-900">
-                {zone.name}
-              </h3>
-
-              <dl className="mt-4 space-y-2 text-sm">
-                <div className="flex gap-2">
-                  <dt className="text-gray-500 shrink-0">Barangays</dt>
-                  <dd className="text-gray-700">{zone.barangays}</dd>
-                </div>
-                <div className="flex gap-2">
-                  <dt className="text-gray-500 shrink-0">Nearest hospital</dt>
-                  <dd className="text-gray-700">{zone.hospital}</dd>
-                </div>
-              </dl>
-
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                title="Coming soon — not wired up yet"
-                className="mt-5 w-full sm:w-auto px-4 py-2 rounded-md text-sm font-medium bg-gray-100 text-gray-400 cursor-not-allowed"
+            <ZoneShape
+              zone="South"
+              d={SOUTH_CALOOCAN_PATH}
+              selected={area?.zone === 'South'}
+              onSelect={chooseZone}
+            />
+            <ZoneShape
+              zone="North"
+              d={NORTH_CALOOCAN_PATH}
+              selected={area?.zone === 'North'}
+              onSelect={chooseZone}
+            />
+            <g aria-hidden="true" className="pointer-events-none select-none">
+              <text
+                x="56"
+                y="24"
+                textAnchor="middle"
+                className="fill-white text-[5px] font-semibold"
               >
-                See services near me &rarr;
+                North
+              </text>
+              <text
+                x="15"
+                y="88"
+                textAnchor="middle"
+                className="fill-white text-[4px] font-semibold"
+              >
+                South
+              </text>
+              <text
+                x="68"
+                y="70"
+                textAnchor="middle"
+                className="fill-gray-500 text-[4.5px] font-semibold"
+              >
+                Quezon City
+              </text>
+              <text
+                x="68"
+                y="76"
+                textAnchor="middle"
+                className="fill-gray-500 text-[3px]"
+              >
+                via Commonwealth Ave /
+              </text>
+              <text
+                x="68"
+                y="80"
+                textAnchor="middle"
+                className="fill-gray-500 text-[3px]"
+              >
+                Quirino Hwy
+              </text>
+            </g>
+          </svg>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            {ZONE_FACTS.map(f => (
+              <button
+                key={f.zone}
+                type="button"
+                aria-pressed={area?.zone === f.zone}
+                onClick={() => chooseZone(f.zone)}
+                className={cn(
+                  'rounded-md border px-3 py-2 text-left text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500',
+                  area?.zone === f.zone
+                    ? 'border-primary-600 bg-primary-50 text-primary-800'
+                    : 'border-gray-200 text-gray-700 hover:border-primary-300'
+                )}
+              >
+                <span className="block font-semibold">{f.zone} Caloocan</span>
+                <span className="block text-xs text-gray-500">
+                  Barangays {f.ranges}
+                </span>
               </button>
-              <p className="mt-1.5 text-xs text-gray-400">
-                Coming soon &mdash; not wired up yet
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          {/* Step 1b: barangay lookup */}
+          <form
+            onSubmit={lookUp}
+            className="rounded-xl border border-gray-200 bg-white p-4 sm:p-5"
+          >
+            <label
+              htmlFor={inputId}
+              className="mb-1 block text-sm font-medium text-gray-700"
+            >
+              Or type your barangay number
+            </label>
+            <div className="flex gap-2">
+              <input
+                id={inputId}
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+                placeholder="e.g. 171 or 176-C"
+                inputMode="text"
+                autoComplete="off"
+                aria-describedby={lookupError ? `${inputId}-error` : undefined}
+                className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+              />
+              <button
+                type="submit"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary-600 px-3 py-2 text-sm font-semibold text-white hover:bg-primary-700"
+              >
+                <Search className="h-4 w-4" />
+                Find
+              </button>
+            </div>
+            {lookupError && (
+              <p
+                id={`${inputId}-error`}
+                role="alert"
+                className="mt-2 text-sm text-primary-700"
+              >
+                {lookupError}
               </p>
-            </CardContent>
-          </Card>
-        ))}
+            )}
+          </form>
+
+          {/* Step 2: the result */}
+          <div
+            ref={resultRef}
+            aria-live="polite"
+            className="flex-1 rounded-xl border border-gray-200 bg-white p-4 sm:p-5"
+          >
+            {!area || !facts ? (
+              <div className="flex h-full flex-col items-center justify-center py-6 text-center text-sm text-gray-500">
+                <MapPin className="mb-2 h-6 w-6 text-gray-300" />
+                Choose your side of the city to see its district, barangays and
+                city hospital.
+              </div>
+            ) : (
+              <>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-medium uppercase tracking-wide text-gray-500">
+                      Your side of Caloocan
+                    </div>
+                    <div className="font-heading text-xl font-bold text-gray-900">
+                      {area.zone} Caloocan
+                      {barangay && (
+                        <span className="text-primary-700">
+                          {' '}
+                          · Barangay {barangay.number}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setArea(null);
+                      setQuery('');
+                      setLookupError(null);
+                    }}
+                    className="shrink-0 rounded-md px-2 py-1 text-sm font-medium text-primary-700 hover:bg-primary-50"
+                  >
+                    Change
+                  </button>
+                </div>
+
+                <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+                  <dt className="text-gray-500">District</dt>
+                  <dd className="text-gray-900">
+                    {barangay
+                      ? DISTRICT_LABEL[barangay.district]
+                      : facts.districts
+                          .map(d => DISTRICT_LABEL[d])
+                          .join(' and ')}
+                  </dd>
+                  <dt className="text-gray-500">Barangays</dt>
+                  <dd className="text-gray-900">
+                    {facts.ranges} ({facts.count} barangays)
+                  </dd>
+                  <dt className="text-gray-500">Population</dt>
+                  <dd className="text-gray-900">
+                    {POPULATION_2024[area.zone].toLocaleString()} (2024 census)
+                  </dd>
+                  <dt className="text-gray-500">City hospital</dt>
+                  <dd className="text-gray-900">{HOSPITAL[area.zone]}</dd>
+                </dl>
+
+                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-gray-100 pt-3">
+                  {barangay ? (
+                    <ProjectsLink
+                      to={`/budget?view=national&barangay=${encodeURIComponent(
+                        barangay.number
+                      )}`}
+                      label={`National projects in Barangay ${barangay.number}`}
+                    />
+                  ) : (
+                    facts.districts.map(d => (
+                      <ProjectsLink
+                        key={d}
+                        to={`/budget?view=national&district=${encodeURIComponent(
+                          DISTRICT_LABEL[d]
+                        )}`}
+                        label={`National projects in the ${DISTRICT_LABEL[d]}`}
+                      />
+                    ))
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </Section>
+  );
+}
+
+function ZoneShape({
+  zone,
+  d,
+  selected,
+  onSelect,
+}: {
+  zone: CaloocanZone;
+  d: string;
+  selected: boolean;
+  onSelect: (zone: CaloocanZone) => void;
+}) {
+  return (
+    <path
+      d={d}
+      role="button"
+      tabIndex={0}
+      aria-pressed={selected}
+      aria-label={`${zone} Caloocan`}
+      onClick={() => onSelect(zone)}
+      onKeyDown={e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect(zone);
+        }
+      }}
+      className={cn(
+        'cursor-pointer stroke-white stroke-[0.8] outline-none transition-colors',
+        selected
+          ? 'fill-primary-700'
+          : 'fill-primary-300 hover:fill-primary-500 focus-visible:fill-primary-500',
+        'focus-visible:stroke-primary-900 focus-visible:stroke-[1.2]'
+      )}
+    />
+  );
+}
+
+function ProjectsLink({ to, label }: { to: string; label: string }) {
+  return (
+    <Link
+      to={to}
+      className="inline-flex items-center gap-1 text-sm font-semibold text-primary-700 hover:underline"
+    >
+      {label}
+      <ArrowRight className="h-4 w-4" />
+    </Link>
   );
 }
