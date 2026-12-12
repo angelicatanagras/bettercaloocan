@@ -18,7 +18,7 @@ export default function LeadershipSection() {
   return (
     <Section>
       <p className="font-heading text-xs font-semibold uppercase tracking-widest text-primary-500 mb-2">
-        06 &mdash; Leadership
+        05 &mdash; Leadership
       </p>
       <Heading level={2}>City Leadership</Heading>
 

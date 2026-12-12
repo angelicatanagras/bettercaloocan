@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Menu, ChevronDown, Globe, Search } from 'lucide-react';
 import { CaloocanLogo } from '../icons/CaloocanLogo';
+import TopBarWeather from './TopBarWeather';
 import { mainNavigation } from '../../data/navigation';
 import type { LanguageType } from '../../types/index';
 import { Link, NavLink } from 'react-router';
@@ -36,8 +37,9 @@ const Navbar: React.FC = () => {
     <nav className="bg-white shadow-sm sticky top-0 z-50">
       {/* Top bar with language switcher and additional links */}
       <div className="border-b border-gray-200">
-        <div className="container mx-auto px-4 flex justify-end items-center h-10">
-          <div className="flex items-center space-x-4">
+        <div className="container mx-auto px-4 flex justify-between items-center gap-4 h-10">
+          <TopBarWeather />
+          <div className="ml-auto flex items-center space-x-4">
             <a
               href="https://bettergov.ph/join-us"
               className="text-xs text-primary-600 hover:text-primary-700 font-semibold transition-colors"

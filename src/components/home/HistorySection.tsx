@@ -1,4 +1,5 @@
-import { BookOpen, Flame, TrainFront } from 'lucide-react';
+import { useState } from 'react';
+import { BookOpen, ChevronDown, Flame } from 'lucide-react';
 import Section from '../ui/Section';
 import { Heading } from '../ui/Heading';
 import { Text } from '../ui/Text';
@@ -7,6 +8,8 @@ import { Card, CardContent } from '@bettergov/kapwa/card';
 interface Milestone {
   year: string;
   text: string;
+  /** Shown in the short timeline on the home page. */
+  key?: boolean;
 }
 
 const MILESTONES: Milestone[] = [
@@ -16,6 +19,7 @@ const MILESTONES: Milestone[] = [
   },
   {
     year: '1815',
+    key: true,
     text: 'Caloocan separates from Tondo to become its own pueblo (town).',
   },
   {
@@ -28,19 +32,24 @@ const MILESTONES: Milestone[] = [
   },
   {
     year: '1933',
+    key: true,
     text: 'The Bonifacio Monument is inaugurated at Monumento, honoring the 1896 Katipunan uprising.',
   },
   {
     year: '1962',
+    key: true,
     text: 'Caloocan is inaugurated as a city under Republic Act No. 3278.',
   },
 ];
 
 export default function HistorySection() {
+  const [showAll, setShowAll] = useState(false);
+  const milestones = showAll ? MILESTONES : MILESTONES.filter(m => m.key);
+
   return (
-    <Section pattern="lines">
+    <Section tint="white">
       <p className="font-heading text-xs font-semibold uppercase tracking-widest text-primary-500 mb-2">
-        05 &mdash; History
+        04 &mdash; History
       </p>
       <div className="flex items-center gap-2 mb-4">
         <BookOpen className="h-5 w-5 text-primary-500" />
@@ -50,23 +59,42 @@ export default function HistorySection() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <ol className="lg:col-span-2 relative border-l-2 border-primary-200 pl-6 space-y-6">
-          {MILESTONES.map(m => (
-            <li key={m.year} className="relative">
-              <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-primary-500 ring-4 ring-white" />
-              <span className="inline-block bg-primary-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full mb-1.5">
-                {m.year}
-              </span>
-              <Text className="text-gray-700 mb-0 max-w-none">{m.text}</Text>
-            </li>
-          ))}
-        </ol>
+        <div className="lg:col-span-2">
+          <ol
+            id="history-timeline"
+            className="relative border-l-2 border-primary-200 pl-6 space-y-6"
+          >
+            {milestones.map(m => (
+              <li key={m.year} className="relative">
+                <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-primary-500 ring-4 ring-white" />
+                <span className="inline-block bg-primary-50 text-primary-700 text-xs font-semibold px-2.5 py-1 rounded-full mb-1.5">
+                  {m.year}
+                </span>
+                <Text className="text-gray-700 mb-0 max-w-none">{m.text}</Text>
+              </li>
+            ))}
+          </ol>
+          <button
+            type="button"
+            aria-expanded={showAll}
+            aria-controls="history-timeline"
+            onClick={() => setShowAll(v => !v)}
+            className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary-700 hover:underline"
+          >
+            {showAll
+              ? 'Show fewer dates'
+              : `Show the full timeline (${MILESTONES.length} dates)`}
+            <ChevronDown
+              className={`h-4 w-4 transition-transform ${showAll ? 'rotate-180' : ''}`}
+            />
+          </button>
+        </div>
 
         <div className="space-y-4">
           <Card className="bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
             <CardContent className="p-5">
               <div className="flex items-start gap-3">
-                <span className="bg-primary-100 text-primary-600 rounded-md p-2 shrink-0">
+                <span className="bg-gray-100 text-primary-600 rounded-md p-2 shrink-0">
                   <Flame className="h-5 w-5" />
                 </span>
                 <div>
@@ -78,27 +106,6 @@ export default function HistorySection() {
                     named a much wider area that included Balintawak and Pugad
                     Lawin &mdash; the sites tied to the Katipunan&rsquo;s 1896
                     uprising against Spain.
-                  </Text>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
-            <CardContent className="p-5">
-              <div className="flex items-start gap-3">
-                <span className="bg-primary-100 text-primary-600 rounded-md p-2 shrink-0">
-                  <TrainFront className="h-5 w-5" />
-                </span>
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-1">
-                    On the Main Line
-                  </h4>
-                  <Text size="sm" className="text-gray-600 mb-0 max-w-none">
-                    Caloocan&rsquo;s station opened in 1891 on the
-                    Manila&ndash;Dagupan line, the country&rsquo;s first major
-                    railway &mdash; exactly why U.S. forces fought to take it in
-                    1899.
                   </Text>
                 </div>
               </div>
