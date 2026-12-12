@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Compass, MapPin, Search } from 'lucide-react';
+import { ArrowRight, Bus, Compass, MapPin, Search } from 'lucide-react';
 import Section from '../ui/Section';
 import { Heading } from '../ui/Heading';
 import { Text } from '../ui/Text';
@@ -10,8 +10,8 @@ import {
   type Barangay,
   type CaloocanZone,
 } from '../../data/barangays';
+import { BASEMAP_VIEWBOX, NEIGHBOUR_PATHS } from '../../data/caloocanBasemap';
 import {
-  CALOOCAN_MAP_VIEWBOX,
   NORTH_CALOOCAN_PATH,
   SOUTH_CALOOCAN_PATH,
 } from '../../data/caloocanMap';
@@ -23,6 +23,73 @@ const HOSPITAL: Record<CaloocanZone, string> = {
   South: 'Caloocan City Medical Center',
   North: 'Caloocan City North Medical Center (Camarin)',
 };
+
+interface CommuterHub {
+  name: string;
+  /** Where it is, if outside Caloocan. */
+  city?: string;
+  note: string;
+  /** Rail lines or bus systems that stop there. */
+  lines?: string[];
+}
+
+// Places commuters from each side usually pass through or transfer at.
+// Kept to landmarks and stations, not route names, since routes change.
+const COMMUTE: Record<CaloocanZone, { hubs: CommuterHub[]; roads: string[] }> =
+  {
+    South: {
+      hubs: [
+        {
+          name: 'Monumento',
+          note: 'Main transfer point at the Bonifacio Monument roundabout',
+          lines: ['LRT-1', 'EDSA Carousel'],
+        },
+        {
+          name: '5th Avenue',
+          note: 'LRT-1 station on Rizal Avenue Extension',
+          lines: ['LRT-1'],
+        },
+        {
+          name: 'Balintawak',
+          city: 'Quezon City',
+          note: 'Next to the EDSA–NLEX interchange',
+          lines: ['LRT-1'],
+        },
+        {
+          name: 'North EDSA',
+          city: 'Quezon City',
+          note: 'SM North EDSA and North Avenue station',
+          lines: ['MRT-3'],
+        },
+      ],
+      roads: ['EDSA', 'Rizal Avenue Extension', 'Samson Road'],
+    },
+    North: {
+      hubs: [
+        {
+          name: 'SM City Fairview',
+          city: 'Quezon City',
+          note: 'Jeepney, bus and UV Express terminals',
+        },
+        {
+          name: 'Litex',
+          city: 'Quezon City',
+          note: 'Market and jeepney stop along Commonwealth Avenue',
+        },
+        {
+          name: 'Novaliches Bayan',
+          city: 'Quezon City',
+          note: 'Jeepneys along Quirino Highway',
+        },
+        {
+          name: 'Tungko',
+          city: 'San Jose del Monte',
+          note: 'Junction toward Bulacan',
+        },
+      ],
+      roads: ['Quirino Highway', 'Zabarte Road', 'Camarin Road'],
+    },
+  };
 
 const POPULATION_2024: Record<CaloocanZone, number> = {
   South: BARANGAY_NOTES.southPopulation2024,
@@ -156,7 +223,7 @@ export default function ZoneSelectorSection() {
   const facts = area ? ZONE_FACTS.find(f => f.zone === area.zone)! : null;
 
   return (
-    <Section tint="white">
+    <Section tint="white" divider>
       <div className="mb-1 flex items-center gap-2">
         <Compass className="h-5 w-5 text-primary-500" />
         <Text
@@ -177,68 +244,113 @@ export default function ZoneSelectorSection() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* Step 1a: the map */}
         <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-          <svg
-            viewBox={CALOOCAN_MAP_VIEWBOX}
-            className="mx-auto block w-full max-w-sm"
-            role="group"
-            aria-label="Map of Caloocan. Choose North or South."
-          >
-            <ZoneShape
-              zone="South"
-              d={SOUTH_CALOOCAN_PATH}
-              selected={area?.zone === 'South'}
-              onSelect={chooseZone}
-            />
-            <ZoneShape
-              zone="North"
-              d={NORTH_CALOOCAN_PATH}
-              selected={area?.zone === 'North'}
-              onSelect={chooseZone}
-            />
-            <g aria-hidden="true" className="pointer-events-none select-none">
-              <text
-                x="56"
-                y="24"
-                textAnchor="middle"
-                className="fill-white text-[5px] font-semibold"
-              >
-                North
-              </text>
-              <text
-                x="15"
-                y="88"
-                textAnchor="middle"
-                className="fill-white text-[4px] font-semibold"
-              >
-                South
-              </text>
-              <text
-                x="68"
-                y="70"
-                textAnchor="middle"
-                className="fill-gray-500 text-[4.5px] font-semibold"
-              >
-                Quezon City
-              </text>
-              <text
-                x="68"
-                y="76"
-                textAnchor="middle"
-                className="fill-gray-500 text-[3px]"
-              >
-                via Commonwealth Ave /
-              </text>
-              <text
-                x="68"
-                y="80"
-                textAnchor="middle"
-                className="fill-gray-500 text-[3px]"
-              >
-                Quirino Hwy
-              </text>
-            </g>
-          </svg>
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="relative overflow-hidden rounded-lg border border-slate-200 bg-[#f8fafc]">
+            <div
+              aria-hidden="true"
+              className="absolute right-3 top-3 z-10 flex flex-col items-center text-slate-400"
+            >
+              <svg viewBox="0 0 12 16" className="h-5 w-4">
+                <path d="M6 0 L11 16 L6 12 L1 16 Z" fill="currentColor" />
+              </svg>
+              <span className="text-[10px] font-semibold leading-none">N</span>
+            </div>
+            <svg
+              viewBox={BASEMAP_VIEWBOX}
+              className="relative block w-full"
+              role="group"
+              aria-label="Map of Caloocan. Choose North or South."
+            >
+              <defs>
+                <radialGradient id="zone-glow" cx="0.62" cy="0.55" r="0.5">
+                  <stop offset="0" stopColor="#e0a526" stopOpacity="0.12" />
+                  <stop offset="1" stopColor="#e0a526" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <g aria-hidden="true" className="pointer-events-none">
+                {NEIGHBOUR_PATHS.map(n => (
+                  <path
+                    key={n.name}
+                    d={n.d}
+                    strokeLinejoin="round"
+                    className="fill-[#f8fafc] stroke-slate-300 stroke-[0.35]"
+                  />
+                ))}
+                <rect
+                  x="-30"
+                  y="-10"
+                  width="160"
+                  height="120"
+                  fill="url(#zone-glow)"
+                />
+              </g>
+              <ZoneShape
+                zone="South"
+                d={SOUTH_CALOOCAN_PATH}
+                selected={area?.zone === 'South'}
+                onSelect={chooseZone}
+              />
+              <ZoneShape
+                zone="North"
+                d={NORTH_CALOOCAN_PATH}
+                selected={area?.zone === 'North'}
+                onSelect={chooseZone}
+              />
+              <g aria-hidden="true" className="pointer-events-none select-none">
+                <text
+                  x="56"
+                  y="24"
+                  textAnchor="middle"
+                  className="fill-white text-[5px] font-semibold"
+                >
+                  North
+                </text>
+                <text
+                  x="15"
+                  y="88"
+                  textAnchor="middle"
+                  className="fill-white text-[4px] font-semibold"
+                >
+                  South
+                </text>
+                <text
+                  x="68"
+                  y="70"
+                  textAnchor="middle"
+                  className="fill-gray-500 text-[4.5px] font-semibold"
+                >
+                  Quezon City
+                </text>
+                <text
+                  x="68"
+                  y="76"
+                  textAnchor="middle"
+                  className="fill-gray-500 text-[3px]"
+                >
+                  via Commonwealth Ave /
+                </text>
+                <text
+                  x="68"
+                  y="80"
+                  textAnchor="middle"
+                  className="fill-gray-500 text-[3px]"
+                >
+                  Quirino Hwy
+                </text>
+              </g>
+            </svg>
+          </div>
+          <p className="mt-1.5 text-right text-[10px] text-gray-400">
+            Map data &copy;{' '}
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-gray-600"
+            >
+              OpenStreetMap contributors
+            </a>
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
             {ZONE_FACTS.map(f => (
               <button
                 key={f.zone}
@@ -366,6 +478,57 @@ export default function ZoneSelectorSection() {
                   <dd className="text-gray-900">{HOSPITAL[area.zone]}</dd>
                 </dl>
 
+                <div className="mt-4 border-t border-gray-100 pt-3">
+                  <h4 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-gray-900">
+                    <Bus
+                      className="h-4 w-4 text-primary-600"
+                      aria-hidden="true"
+                    />
+                    Getting around
+                  </h4>
+                  <ul className="grid gap-2 sm:grid-cols-2">
+                    {COMMUTE[area.zone].hubs.map(h => (
+                      <li
+                        key={h.name}
+                        className="rounded-lg border border-gray-100 bg-gray-50 px-3 py-2"
+                      >
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-sm font-semibold text-gray-900">
+                            {h.name}
+                          </span>
+                          {h.lines?.map(l => (
+                            <span
+                              key={l}
+                              className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-primary-700 ring-1 ring-primary-100"
+                            >
+                              {l}
+                            </span>
+                          ))}
+                        </div>
+                        <p className="mt-0.5 text-xs text-gray-500">
+                          {h.note}
+                          {h.city && (
+                            <span className="text-gray-400"> · {h.city}</span>
+                          )}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 text-xs text-gray-500">
+                    Main roads: {COMMUTE[area.zone].roads.join(' · ')}. Routes
+                    change, so plan your trip on{' '}
+                    <a
+                      href="https://sakay.ph"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-primary-700 hover:underline"
+                    >
+                      Sakay.ph
+                    </a>
+                    .
+                  </p>
+                </div>
+
                 <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-gray-100 pt-3">
                   {barangay ? (
                     <ProjectsLink
@@ -421,7 +584,7 @@ function ZoneShape({
         }
       }}
       className={cn(
-        'cursor-pointer stroke-white stroke-[0.8] outline-none transition-colors',
+        'cursor-pointer stroke-white stroke-[0.8] outline-none transition-colors drop-shadow-[0_1px_1.5px_rgb(0_0_0/0.15)]',
         selected
           ? 'fill-primary-700'
           : 'fill-primary-300 hover:fill-primary-500 focus-visible:fill-primary-500',

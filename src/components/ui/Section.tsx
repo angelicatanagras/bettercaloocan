@@ -37,18 +37,22 @@ export default function Section({
   id,
   tint = 'plain',
   pattern = 'none',
+  divider = false,
 }: {
   children: React.ReactNode;
   className?: string;
   id?: string;
   tint?: SectionTint;
   pattern?: SectionPattern;
+  /** Thin line along the top, to separate it from the section above. */
+  divider?: boolean;
 }) {
   return (
     <section
       className={cn(
         'relative py-12 overflow-hidden',
         tintClasses[tint],
+        divider && 'border-t border-gray-200',
         className
       )}
       id={id}

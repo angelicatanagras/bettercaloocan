@@ -47,7 +47,7 @@ export default function HistorySection() {
   const milestones = showAll ? MILESTONES : MILESTONES.filter(m => m.key);
 
   return (
-    <Section tint="white">
+    <Section tint="white" divider>
       <p className="font-heading text-xs font-semibold uppercase tracking-widest text-primary-500 mb-2">
         04 &mdash; History
       </p>
