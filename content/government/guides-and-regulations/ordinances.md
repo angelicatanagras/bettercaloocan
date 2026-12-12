@@ -6,7 +6,7 @@ Caloocan's local laws are enacted by the **Sangguniang Panlungsod** (City Counci
 
 ## How an Ordinance Becomes Law
 
-Under the Local Government Code of 1991, a proposed ordinance must pass **three readings** on separate days before the full Council, be signed by the presiding officer (the Vice Mayor), and be approved or allowed to lapse into law by the City Mayor. The FY2025 Annual Budget Ordinance, for example, went through this same three-reading process before being transmitted to the Mayor on October 17, 2024 (see [Budget & City Finances](/government/reports-and-statistics/budget)).
+Under the Local Government Code of 1991, a proposed ordinance must pass **three readings** on separate days before the full Council, be signed by the presiding officer (the Vice Mayor), and be approved or allowed to lapse into law by the City Mayor. The FY2025 Annual Budget Ordinance, for example, went through this same three-reading process before being transmitted to the Mayor on October 17, 2024 (see [Budget & City Finances](/budget)).
 
 ---
 

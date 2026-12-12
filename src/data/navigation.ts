@@ -30,16 +30,12 @@ export const mainNavigation: NavigationItem[] = [
     href: '/government/departments',
   },
   {
-    label: 'Statistics',
-    href: '/government/reports-and-statistics/statistics',
+    label: 'Budget',
+    href: '/budget',
   },
   {
-    label: 'Barangay',
-    href: '/barangays',
-  },
-  {
-    label: 'Transparency',
-    href: '/government/transparency-documents/overview',
+    label: 'Projects',
+    href: '/government/reports-and-statistics/projects',
   },
 ];
 

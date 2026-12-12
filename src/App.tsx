@@ -8,9 +8,10 @@ import Services from './pages/Services';
 import Document from './pages/Document';
 import Government from './pages/Government';
 import Barangays from './pages/Barangays';
+import Budget from './pages/Budget';
 import Search from './pages/Search';
 import NotFound from './pages/NotFound';
-import { BrowserRouter as Router, Routes, Route } from 'react-router';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router';
 
 function App() {
   return (
@@ -31,10 +32,15 @@ function App() {
               <Route path="/government/:category" element={<Government />} />
               <Route path="/government" element={<Government />} />
               <Route
+                path="/government/reports-and-statistics/budget"
+                element={<Navigate to="/budget" replace />}
+              />
+              <Route
                 path="/government/:category/:documentSlug"
                 element={<Document categoryType="government" />}
               />
               <Route path="/barangays" element={<Barangays />} />
+              <Route path="/budget" element={<Budget />} />
               <Route path="/search" element={<Search />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
