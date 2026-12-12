@@ -108,3 +108,20 @@ export function formatPesoShort(amount: number): string {
   if (amount >= 1e3) return `₱${Math.round(amount / 1e3)}K`;
   return `₱${amount}`;
 }
+
+let cached: Promise<NationalProjectsResult> | null = null;
+
+/**
+ * Same as fetchCaloocanNationalProjects, but shared across pages so moving
+ * between the home page and the Budget page does not fetch twice. A failed
+ * request is not cached.
+ */
+export function getCaloocanNationalProjects(): Promise<NationalProjectsResult> {
+  if (!cached) {
+    cached = fetchCaloocanNationalProjects().catch(err => {
+      cached = null;
+      throw err;
+    });
+  }
+  return cached;
+}
