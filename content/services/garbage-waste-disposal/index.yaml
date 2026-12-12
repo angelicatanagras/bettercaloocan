@@ -1,5 +1,5 @@
-# Garbage and Waste Disposal Category Pages
-# This file contains all the pages/services available under the Garbage and Waste Disposal category
+# Garbage & Environment Category Pages
+# Pages under the Garbage & Environment category (includes the former Environment category)
 
 pages:
   - name: 'Check garbage collection schedules and request pickup'
@@ -17,3 +17,7 @@ pages:
   - name: 'Report illegal dumping or waste management violations'
     slug: 'report-illegal-dumping-or-waste-management-violations'
     description: 'How to report illegal dumping activities and waste management violations in your area.'
+
+  - name: 'Join clean-up drives and tree planting activities'
+    slug: 'join-clean-up-drives-and-tree-planting-activities'
+    description: 'Information about participating in community clean-up drives and tree planting activities.'

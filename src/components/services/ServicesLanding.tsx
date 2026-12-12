@@ -13,17 +13,8 @@ import {
   type MomentItem,
 } from '../../data/servicesShowcase';
 import { cn } from '../../lib/utils';
-
-// Guides that actually exist, so links never lead to an empty page.
-const GUIDE_FILES = import.meta.glob('../../../content/services/*/*.md');
-const EXISTING_GUIDES = new Set(
-  Object.keys(GUIDE_FILES).map(p =>
-    p.replace('../../../content', '').replace(/\.md$/, '')
-  )
-);
-
-/** Categories that don't apply to a fully urban city. */
-const HIDDEN_CATEGORIES = new Set(['agriculture-fisheries']);
+import FreeTag from '../ui/FreeTag';
+import { EXISTING_GUIDES, FREE_GUIDES } from '../../lib/serviceGuides';
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
@@ -116,9 +107,12 @@ export default function ServicesLanding() {
               id={c.id}
               className="flex scroll-mt-28 flex-col rounded-xl border border-gray-200 bg-white p-5 transition-shadow"
             >
-              <span className="mb-2 self-start rounded bg-[#fdf3dc] px-2 py-0.5 text-[11px] font-semibold text-[#8a5a00]">
-                {c.tag}
-              </span>
+              <div className="mb-2 flex flex-wrap items-center gap-1.5">
+                <span className="rounded bg-[#fdf3dc] px-2 py-0.5 text-[11px] font-semibold text-[#8a5a00]">
+                  {c.tag}
+                </span>
+                {c.free && <FreeTag />}
+              </div>
               <h3 className="font-heading text-lg font-semibold leading-snug text-gray-900">
                 {c.title}
               </h3>
@@ -232,43 +226,46 @@ export default function ServicesLanding() {
           .
         </Text>
         <div className="columns-1 gap-8 sm:columns-2 lg:columns-3">
-          {serviceCategories.categories
-            .filter(c => !HIDDEN_CATEGORIES.has(c.slug))
-            .map(cat => {
-              const pages = getCategoryIndexSync(cat.slug).pages;
-              return (
-                <div key={cat.slug} className="mb-6 break-inside-avoid">
-                  <h3 className="mb-1.5 font-heading text-sm font-semibold uppercase tracking-wide text-gray-500">
-                    {cat.category}
-                  </h3>
-                  <ul className="space-y-1">
-                    {pages.map(p => {
-                      const path = `/services/${cat.slug}/${p.slug}`;
-                      const ready = EXISTING_GUIDES.has(path);
-                      return (
-                        <li key={p.slug} className="text-sm">
-                          {ready ? (
+          {serviceCategories.categories.map(cat => {
+            const pages = getCategoryIndexSync(cat.slug).pages;
+            return (
+              <div key={cat.slug} className="mb-6 break-inside-avoid">
+                <h3 className="mb-1.5 font-heading text-sm font-semibold uppercase tracking-wide text-gray-500">
+                  {cat.category}
+                </h3>
+                <ul className="space-y-1">
+                  {pages.map(p => {
+                    const path = `/services/${cat.slug}/${p.slug}`;
+                    const ready = EXISTING_GUIDES.has(path);
+                    return (
+                      <li key={p.slug} className="text-sm">
+                        {ready ? (
+                          <>
                             <Link
                               to={path}
                               className="text-gray-800 hover:text-primary-700 hover:underline"
                             >
                               {p.name}
                             </Link>
-                          ) : (
-                            <span className="text-gray-400">
-                              {p.name}{' '}
-                              <span className="rounded bg-gray-200/70 px-1 text-[10px] font-medium text-gray-500">
-                                soon
-                              </span>
+                            {FREE_GUIDES.has(path) && (
+                              <FreeTag className="ml-1.5" />
+                            )}
+                          </>
+                        ) : (
+                          <span className="text-gray-400">
+                            {p.name}{' '}
+                            <span className="rounded bg-gray-200/70 px-1 text-[10px] font-medium text-gray-500">
+                              soon
                             </span>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              );
-            })}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </Section>
     </>
@@ -284,7 +281,10 @@ function MomentRow({ item }: { item: MomentItem }) {
           to={item.to}
           className={cn(base, 'group text-gray-800 hover:text-primary-700')}
         >
-          {item.label}
+          <span className="flex flex-wrap items-center gap-2">
+            {item.label}
+            {FREE_GUIDES.has(item.to) && <FreeTag />}
+          </span>
           <ArrowRight className="h-4 w-4 shrink-0 text-gray-300 group-hover:text-primary-600" />
         </Link>
       </li>

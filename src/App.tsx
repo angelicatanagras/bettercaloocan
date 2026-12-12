@@ -23,6 +23,16 @@ function App() {
             <ScrollToTop />
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route
+                path="/services/environment"
+                element={
+                  <Navigate to="/services/garbage-waste-disposal" replace />
+                }
+              />
+              <Route
+                path="/services/agriculture-fisheries"
+                element={<Navigate to="/services" replace />}
+              />
               <Route path="/services/:category" element={<Services />} />
               <Route path="/services" element={<Services />} />
               <Route

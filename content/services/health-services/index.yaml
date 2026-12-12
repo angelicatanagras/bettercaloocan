@@ -4,10 +4,12 @@
 pages:
   - name: 'Get free check-ups, basic medicines, and vaccines'
     slug: 'get-free-check-ups-basic-medicines-and-vaccines'
+    free: true
     description: 'Access free medical check-ups, basic medicines, and vaccination services provided by your local government.'
     
   - name: 'Access maternal care and child immunization'
     slug: 'access-maternal-care-and-child-immunization'
+    free: true
     description: 'Information about maternal health services and child immunization programs available in your area.'
     
   - name: 'Go to the local hospital for treatment or confinement'
@@ -16,4 +18,5 @@ pages:
     
   - name: 'Join health programs (nutrition, dengue control, TB treatment)'
     slug: 'join-health-programs-nutrition-dengue-control-tb-treatment'
+    free: true
     description: 'Participate in various health programs including nutrition support, dengue control, and TB treatment initiatives.'

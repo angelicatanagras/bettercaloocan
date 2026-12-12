@@ -12,7 +12,10 @@ import {
   type MarkdownContent,
 } from '../lib/markdownLoader';
 import { createMarkdownComponents } from '../lib/markdownComponents';
-import { Card, CardContent, CardHeader } from '@bettergov/kapwa/card';
+import GuideSidebar from '../components/services/GuideSidebar';
+import FreeTag from '../components/ui/FreeTag';
+import { FREE_GUIDES } from '../lib/serviceGuides';
+import { Card, CardContent } from '@bettergov/kapwa/card';
 import { getTypographyTheme } from '../lib/typographyThemes';
 import {
   serviceCategories,
@@ -212,21 +215,28 @@ export default function Document({
         }
         keywords={`${documentSlug}, government services, public services, local government`}
       />
-      <Section className="p-3 mb-12">
+      <Section tint="white">
         <Breadcrumbs className="mb-8" items={breadcrumbs} />
-        <Card className="mb-8 markdown-content">
-          <CardHeader>
-            {markdownContent.description && (
-              <CardContent>{markdownContent.description}</CardContent>
-            )}
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,46rem)_16rem] lg:justify-between">
+          <article className="markdown-content min-w-0">
+            {categoryType === 'service' &&
+              FREE_GUIDES.has(`/services/${category}/${documentSlug}`) && (
+                <FreeTag className="mb-3" />
+              )}
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={markdownComponents}
             >
               {markdownContent.content}
             </ReactMarkdown>
-          </CardHeader>
-        </Card>
+          </article>
+          <GuideSidebar
+            content={markdownContent.content}
+            categoryType={categoryType}
+            category={category}
+            documentSlug={documentSlug}
+          />
+        </div>
       </Section>
     </>
   );

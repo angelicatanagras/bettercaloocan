@@ -16,11 +16,14 @@ export interface DidYouKnow {
   /** Where to go or what to bring, in one line. */
   howTo: string;
   sources: Source[];
+  /** Shows a Free tag. */
+  free?: boolean;
 }
 
 export const DID_YOU_KNOW: DidYouKnow[] = [
   {
     id: 'first-job',
+    free: true,
     tag: 'RA 11261',
     title: 'Getting your first job? Your papers are free.',
     body: 'First-time jobseekers pay no government fees for documents like barangay, police and NBI clearances, a PSA birth certificate, a TIN or a UMID. You can use this once.',
@@ -61,6 +64,7 @@ export const DID_YOU_KNOW: DidYouKnow[] = [
   },
   {
     id: 'barangay-justice',
+    free: true,
     tag: 'Katarungang Pambarangay',
     title: 'Problem with a neighbour? Settle it free at the barangay.',
     body: 'Most disputes between people living in the same city go to the barangay first for free mediation, before any court case.',
@@ -92,6 +96,7 @@ export const DID_YOU_KNOW: DidYouKnow[] = [
   },
   {
     id: 'health-center',
+    free: true,
     tag: 'Barangay health centres',
     title: 'Check-ups and basic medicines are free.',
     body: 'Barangay health centres give free consultations, basic medicines, vaccines for children and prenatal check-ups.',

@@ -5,6 +5,7 @@
 import { type TypographyTheme } from './typographyThemes';
 import { type ReactNode, type HTMLAttributes } from 'react';
 import { TableWithToggle } from './TableWithToggle';
+import FreeTag from '../components/ui/FreeTag';
 
 // Extended theme type to include dynamic component keys
 type ExtendedTheme = TypographyTheme & {
@@ -12,6 +13,25 @@ type ExtendedTheme = TypographyTheme & {
     [key: string]: string | undefined;
   };
 };
+
+/** Plain text of rendered markdown children. */
+function textOf(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (node && typeof node === 'object' && 'props' in node) {
+    return textOf((node as { props: { children?: ReactNode } }).props.children);
+  }
+  return '';
+}
+
+/** Anchor id for a heading, shared with the "On this page" list. */
+export function headingId(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[*_`]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
 
 /**
  * Creates ReactMarkdown components with custom styling based on typography theme
@@ -31,7 +51,11 @@ export function createMarkdownComponents(theme: TypographyTheme) {
       children,
       ...props
     }: { children?: ReactNode } & HTMLAttributes<HTMLHeadingElement>) => (
-      <h2 className={theme.components.h2} {...props}>
+      <h2
+        id={headingId(textOf(children))}
+        className={`${theme.components.h2} scroll-mt-28`}
+        {...props}
+      >
         {children}
       </h2>
     ),
@@ -255,11 +279,14 @@ export function createMarkdownComponents(theme: TypographyTheme) {
     strong: ({
       children,
       ...props
-    }: { children?: ReactNode } & HTMLAttributes<HTMLElement>) => (
-      <strong className={theme.components.strong} {...props}>
-        {children}
-      </strong>
-    ),
+    }: { children?: ReactNode } & HTMLAttributes<HTMLElement>) =>
+      textOf(children).trim().toLowerCase() === 'free' ? (
+        <FreeTag />
+      ) : (
+        <strong className={theme.components.strong} {...props}>
+          {children}
+        </strong>
+      ),
     em: ({
       children,
       ...props
@@ -271,13 +298,8 @@ export function createMarkdownComponents(theme: TypographyTheme) {
     hr: ({ ...props }: HTMLAttributes<HTMLHRElement>) => (
       <hr className={theme.components.hr} {...props} />
     ),
-    table: ({
-      children,
-      ...props
-    }: { children?: ReactNode } & HTMLAttributes<HTMLTableElement>) => (
-      <TableWithToggle theme={theme} {...props}>
-        {children}
-      </TableWithToggle>
+    table: ({ children }: { children?: ReactNode }) => (
+      <TableWithToggle theme={theme}>{children}</TableWithToggle>
     ),
     thead: ({
       children,

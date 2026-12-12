@@ -1,48 +1,14 @@
+import { useParams } from 'react-router';
+import { Banner } from '@bettergov/kapwa/banner';
 import Section from '../components/ui/Section';
-import { useParams, Link } from 'react-router';
-import { Heading } from '../components/ui/Heading';
-import { Text } from '../components/ui/Text';
-import {
-  serviceCategories,
-  getCategorySubcategories,
-  type Subcategory,
-  type CategoryIndex,
-} from '../data/yamlLoader';
-import * as LucideIcons from 'lucide-react';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import SEO from '../components/SEO';
 import ServicesLanding from '../components/services/ServicesLanding';
-import { Card, CardContent } from '@bettergov/kapwa/card';
-import { Banner } from '@bettergov/kapwa/banner';
-import { useState, useEffect } from 'react';
+import ServiceCategoryPage from '../components/services/ServiceCategoryPage';
+import { serviceCategories, getCategoryIndexSync } from '../data/yamlLoader';
 
 const Services: React.FC = () => {
   const { category } = useParams();
-  const [categoryIndex, setCategoryIndex] = useState<CategoryIndex>({
-    layout: 'list',
-    pages: [],
-  });
-  const [loading, setLoading] = useState(false);
-  const subcategories: Subcategory[] = categoryIndex.pages;
-
-  const getCategory = () => {
-    return serviceCategories.categories.find(c => c.slug === category);
-  };
-
-  const categoryData = getCategory();
-  const Icon = LucideIcons[
-    categoryData?.icon as keyof typeof LucideIcons
-  ] as React.ComponentType<{ className?: string }>;
-
-  useEffect(() => {
-    if (category && categoryData) {
-      setLoading(true);
-      getCategorySubcategories(category)
-        .then(setCategoryIndex)
-        .catch(console.error)
-        .finally(() => setLoading(false));
-    }
-  }, [category, categoryData]);
 
   if (!category) {
     return (
@@ -56,6 +22,11 @@ const Services: React.FC = () => {
       </>
     );
   }
+
+  const categoryData = serviceCategories.categories.find(
+    c => c.slug === category
+  );
+
   if (!categoryData) {
     return (
       <Section className="p-3 mb-12">
@@ -73,90 +44,14 @@ const Services: React.FC = () => {
   return (
     <>
       <SEO
-        title={categoryData.category || category}
+        title={categoryData.category}
         description={categoryData.description}
         keywords={`${categoryData.category}, government services, public services, local government`}
       />
-      <Section className="p-3 mb-12">
-        <Breadcrumbs className="mb-8" />
-        <Icon className="h-8 w-8 mb-4 text-primary-600 rounded-md" />
-        <Heading>{categoryData.category || category}</Heading>
-        <Text className="text-gray-600 mb-6">{categoryData.description}</Text>
-
-        {loading ? (
-          <div className="flex justify-center items-center p-8">
-            <Text>Loading services...</Text>
-          </div>
-        ) : (
-          <>
-            {categoryIndex.title && (
-              <Heading level={3}>{categoryIndex.title}</Heading>
-            )}
-            {categoryIndex.description && (
-              <Text className="text-gray-600 mb-4">
-                {categoryIndex.description}
-              </Text>
-            )}
-            {categoryIndex.layout === 'grid' ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {subcategories.map(subcategory => (
-                  <Link
-                    key={subcategory.slug}
-                    to={`/services/${category}/${subcategory.slug}`}
-                  >
-                    <Card
-                      hoverable
-                      className="h-full border-t-4 border-primary-500 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
-                    >
-                      <CardContent>
-                        <h4 className="text-lg font-medium text-gray-900">
-                          {subcategory.name}
-                        </h4>
-                        {subcategory.description && (
-                          <p className="mt-2 text-sm text-gray-600">
-                            {subcategory.description}
-                          </p>
-                        )}
-                        <span className="inline-block px-2 py-1 mt-2 text-xs font-medium rounded-sm bg-gray-100 text-gray-800">
-                          {categoryData.category || category}
-                        </span>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {subcategories.map(subcategory => (
-                  <Link
-                    key={subcategory.slug}
-                    to={`/services/${category}/${subcategory.slug}`}
-                  >
-                    <Card
-                      hoverable
-                      className="mb-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-                    >
-                      <CardContent>
-                        <h4 className="text-lg font-medium text-gray-900">
-                          {subcategory.name}
-                        </h4>
-                        {subcategory.description && (
-                          <p className="mt-2 text-sm text-gray-600">
-                            {subcategory.description}
-                          </p>
-                        )}
-                        <span className="inline-block px-2 py-1 mt-2 text-xs font-medium rounded-sm bg-gray-100 text-gray-800">
-                          {categoryData.category || category}
-                        </span>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </>
-        )}
-      </Section>
+      <ServiceCategoryPage
+        category={categoryData}
+        index={getCategoryIndexSync(category)}
+      />
     </>
   );
 };

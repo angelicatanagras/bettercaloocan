@@ -1,66 +1,45 @@
-# Government Services Data
-# This file contains all the service categories for the government portal
-# Each category's index.yaml file is automatically located at content/services/{slug}/index.yaml
-# Non-technical users can easily edit this file to add, remove, or modify service categories
+# Service categories for the Services menu and pages.
+# Each category's pages are listed in content/services/{slug}/index.yaml.
+# Order here is the order in the menu: most-used topics first.
+# `icon` must be a Lucide React icon name.
 
 categories:
-  # Health Services
-  - category: 'Health Services'
+  - category: 'Health'
     slug: 'health-services'
-    description: 'Where to go for free check-ups, vaccines, and medicines, which hospitals are available, and details on health programs in your area.'
+    description: 'Free check-ups and medicines, vaccines, prenatal care, and the two city hospitals.'
     icon: 'Heart'
 
-  # Education Services
+  - category: 'Social Welfare & IDs'
+    slug: 'social-welfare'
+    description: 'Senior, PWD and solo parent IDs and benefits, emergency aid, and help for families.'
+    icon: 'Users'
+
   - category: 'Education'
     slug: 'education'
-    description: 'Where to enroll kids in daycare or preschool, how to apply for scholarships, and what education support your LGU offers.'
+    description: 'Daycare and preschool, city scholarships, and school support.'
     icon: 'GraduationCap'
 
-  # Business & Livelihood Services
-  - category: 'Business and Livelihood'
+  - category: 'Business & Livelihood'
     slug: 'business'
-    description: 'What permits and clearances you need, where to pay taxes or renew permits, and what livelihood or trade opportunities are offered.'
+    description: 'Business permits, renewals and local taxes, market stalls, and trade fairs.'
     icon: 'Building2'
 
-  # Social Welfare Services
-  - category: 'Social Welfare'
-    slug: 'social-welfare'
-    description: 'What assistance is available for seniors, PWDs, solo parents, and indigent families, plus details on relief goods, and livelihood aid.'
-    icon: 'Users'
-  
-  # Agriculture & Fisheries Services
-  - category: 'Agriculture & Fisheries'
-    slug: 'agriculture-fisheries'
-    description: 'What farm or fishing support is available, including seeds, fertilizers, veterinary care, and where to join training or borrow equipment.'
-    icon: 'Wheat'
-  
-  # Infrastructure & Public Works Services
-  - category: 'Infrastructure & Public Works'
-    slug: 'infrastructure-public-works'
-    description: 'How to report damaged roads or drainage, where to request water supply, and how to access public facilities and markets.'
-    icon: 'Wrench'
-  
-  # Garbage and Waste Disposal Services
-  - category: 'Garbage and Waste Disposal'
+  - category: 'Garbage & Environment'
     slug: 'garbage-waste-disposal'
-    description: 'Garbage collection schedules, waste disposal guidelines, and how to properly dispose of different types of waste.'
+    description: 'Collection schedules, segregation, special waste pickup, reporting illegal dumping, and clean-up drives.'
     icon: 'Trash2'
-  
-  # Environment Services
-  - category: 'Environment'
-    slug: 'environment'
-    description: 'Clean-up or tree planting activities, environmental protection rules, and conservation programs.'
-    icon: 'TreePine'
-  
-  # Disaster Preparedness Services
-  - category: 'Disaster Preparedness'
+
+  - category: 'Disasters & Emergencies'
     slug: 'disaster-preparedness'
-    description: 'Disaster preparedness plans, emergency response information, and evacuation procedures.'
+    description: 'Evacuation, early warnings, drills, and relief during floods and typhoons.'
     icon: 'Shield'
-  
-  # Housing & Land Use Services
+
   - category: 'Housing & Land Use'
     slug: 'housing-land-use'
-    description: 'How to apply for housing projects, what zoning and building permits are needed, and where relocation sites are available.'
+    description: 'Socialized housing, relocation, and zoning and building permits.'
     icon: 'Home'
-  
+
+  - category: 'Roads & Public Facilities'
+    slug: 'infrastructure-public-works'
+    description: 'Reporting damaged roads and drainage, and using gyms, halls and other city facilities.'
+    icon: 'Wrench'

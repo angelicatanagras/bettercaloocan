@@ -6,6 +6,8 @@ export interface Subcategory {
   slug: string;
   description?: string;
   keywords?: string[];
+  /** The service costs nothing (as stated in its guide). */
+  free?: boolean;
 }
 
 export interface Category {
@@ -37,10 +39,8 @@ import healthServicesIndex from '../../content/services/health-services/index.ya
 import educationIndex from '../../content/services/education/index.yaml?raw';
 import businessIndex from '../../content/services/business/index.yaml?raw';
 import socialWelfareIndex from '../../content/services/social-welfare/index.yaml?raw';
-import agricultureFisheriesIndex from '../../content/services/agriculture-fisheries/index.yaml?raw';
 import infrastructurePublicWorksIndex from '../../content/services/infrastructure-public-works/index.yaml?raw';
 import garbageWasteDisposalIndex from '../../content/services/garbage-waste-disposal/index.yaml?raw';
-import environmentIndex from '../../content/services/environment/index.yaml?raw';
 import disasterPreparednessIndex from '../../content/services/disaster-preparedness/index.yaml?raw';
 import housingLandUseIndex from '../../content/services/housing-land-use/index.yaml?raw';
 import governmentDepartmentsIndex from '../../content/government/departments/index.yaml?raw';
@@ -55,10 +55,8 @@ const categoryIndexMap: { [key: string]: string } = {
   education: educationIndex,
   business: businessIndex,
   'social-welfare': socialWelfareIndex,
-  'agriculture-fisheries': agricultureFisheriesIndex,
   'infrastructure-public-works': infrastructurePublicWorksIndex,
   'garbage-waste-disposal': garbageWasteDisposalIndex,
-  environment: environmentIndex,
   'disaster-preparedness': disasterPreparednessIndex,
   'housing-land-use': housingLandUseIndex,
   departments: governmentDepartmentsIndex,

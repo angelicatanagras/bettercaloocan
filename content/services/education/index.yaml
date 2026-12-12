@@ -4,6 +4,7 @@
 pages:
   - name: 'Enroll children in LGU daycare or preschool programs'
     slug: 'enroll-children-in-lgu-daycare-or-preschool-programs'
+    free: true
     description: 'Information about enrolling your children in local government daycare and preschool programs.'
     
   - name: 'Apply for local scholarships'
@@ -12,6 +13,7 @@ pages:
     
   - name: 'Access educational support programs from the LGU'
     slug: 'access-educational-support-programs-from-the-lgu'
+    free: true
     description: 'Various educational support programs and resources provided by your local government unit.'
     
   - name: 'Learn about supplementary activities for schools in your area'
