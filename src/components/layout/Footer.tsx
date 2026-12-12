@@ -1,6 +1,6 @@
 import React from 'react';
 import { Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
-import { MonumentoIcon } from '../icons/MonumentoIcon';
+import { CaloocanLogo } from '../icons/CaloocanLogo';
 import { footerNavigation } from '../../data/navigation';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center mb-4">
-              <MonumentoIcon className="h-12 w-12 mr-3 text-accent-300" />
+              <CaloocanLogo className="h-12 w-12 mr-3 [--color-logo-map:var(--color-primary-300)]" />
               {/* <img
                 src="/ph-logo.webp"
                 alt="Philippines Coat of Arms"

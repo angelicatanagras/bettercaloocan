@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Menu, ChevronDown, Globe, Search } from 'lucide-react';
-import { MonumentoIcon } from '../icons/MonumentoIcon';
+import { CaloocanLogo } from '../icons/CaloocanLogo';
 import { mainNavigation } from '../../data/navigation';
 import type { LanguageType } from '../../types/index';
 import { Link, NavLink } from 'react-router';
@@ -89,20 +89,19 @@ const Navbar: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center py-4">
           <div className="flex items-center">
-            <Link to="/" className="flex items-center">
-              <MonumentoIcon className="h-12 w-12 mr-3 text-primary-600" />
-              {/* <img
-                src="/ph-logo.webp"
-                alt="Philippines Coat of Arms"
-                className="h-12 w-12 mr-3"
-              /> */}
-              <div>
-                <div className="text-black font-bold">
-                  {import.meta.env.VITE_GOVERNMENT_NAME}
-                </div>
-                <div className="text-xs text-gray-800">
-                  {t('site_description')}
-                </div>
+            <Link
+              to="/"
+              className="flex items-center"
+              aria-label="BetterCaloocan home"
+              title={t('site_description')}
+            >
+              <CaloocanLogo className="h-14 w-14 shrink-0" />
+              <div className="ml-2 flex flex-col font-logo font-extrabold leading-none tracking-tight text-gray-900">
+                <span className="text-[22px]">Better</span>
+                <span className="text-[22px]">Caloocan</span>
+                <span className="mt-0.5 self-end text-xs font-semibold tracking-normal text-primary-600">
+                  .org
+                </span>
               </div>
             </Link>
           </div>

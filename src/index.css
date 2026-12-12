@@ -112,6 +112,7 @@
 @theme inline {
   --font-sans: var(--font-kapwa-sans);
   --font-heading: var(--font-kapwa-heading);
+  --font-logo: 'Schibsted Grotesk', var(--font-kapwa-heading), sans-serif;
   --font-mono: var(--font-kapwa-mono);
 }
 
