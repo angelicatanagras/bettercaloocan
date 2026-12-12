@@ -30,7 +30,7 @@ interface GovernmentActivitySectionProps {
 export default function GovernmentActivitySection({
   title,
   description,
-  eyebrow = '06 — Government',
+  eyebrow = '07 — Government',
 }: GovernmentActivitySectionProps = {}) {
   const { t } = useTranslation();
 

@@ -5,6 +5,7 @@ import GovernmentActivitySection from '../components/home/GovernmentActivitySect
 import WeatherMapSection from '../components/home/WeatherMapSection';
 import ZoneSelectorSection from '../components/home/ZoneSelectorSection';
 import HistorySection from '../components/home/HistorySection';
+import LeadershipSection from '../components/home/LeadershipSection';
 import SEO from '../components/SEO';
 
 const Home: React.FC = () => {
@@ -22,6 +23,7 @@ const Home: React.FC = () => {
         <WeatherMapSection />
         <ZoneSelectorSection />
         <HistorySection />
+        <LeadershipSection />
         <GovernmentActivitySection />
       </main>
     </>
