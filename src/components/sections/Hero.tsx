@@ -24,19 +24,19 @@ export default function Hero() {
         alt=""
         aria-hidden="true"
         fetchPriority="high"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_35%]"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_100%]"
       />
       {/* Maroon overlay: solid behind the text, clear over the monument */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-900/95 via-primary-900/85 to-primary-900/55 lg:via-primary-900/70 lg:to-primary-900/0"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-900/95 via-primary-900/85 to-primary-900/55 lg:via-primary-900/70 lg:to-primary-900/0 [mask-image:linear-gradient(to_bottom,black_70%,rgb(0_0_0/0.3)_88%)] lg:[mask-image:linear-gradient(to_bottom,black_55%,rgb(0_0_0/0.3)_85%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-900/60 via-transparent to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-900/30 via-transparent to-transparent"
       />
 
-      <div className="container relative mx-auto px-4 pt-14 pb-36 md:pt-20 md:pb-44">
+      <div className="container relative mx-auto px-4 pt-14 pb-52 md:pt-20 md:pb-56">
         <div className="max-w-xl animate-fade-in">
           <h1 className="font-logo font-extrabold leading-[1.02] tracking-tight">
             <span className="block text-xl font-semibold text-white/75 md:text-2xl">
@@ -76,7 +76,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <p className="absolute right-4 bottom-[88px] z-10 text-[11px] text-white/70 md:bottom-[120px]">
+      <p className="absolute right-4 bottom-[88px] z-10 text-[11px] text-white/70 md:bottom-[104px]">
         Photo:{' '}
         <a
           href={PHOTO_CREDIT.source}
@@ -104,7 +104,7 @@ export default function Hero() {
         aria-hidden="true"
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 h-20 w-full md:h-28"
+        className="absolute inset-x-0 bottom-0 h-20 w-full md:h-24"
       >
         <path
           fill="#e0a526"
