@@ -3,7 +3,7 @@ interface MonumentoIconProps {
 }
 
 /**
- * A stylized obelisk under a rising sun — Caloocan's own Bonifacio Monument
+ * A stylized obelisk under a rising sun, Caloocan's own Bonifacio Monument
  * (Monumento) topped by the Katipunan sun motif, in place of a generic
  * checkmark badge. Drawn in the lucide-icon convention (24x24, currentColor
  * stroke) so it drops into the same spots.

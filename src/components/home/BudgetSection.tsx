@@ -60,7 +60,7 @@ export default function BudgetSection() {
   return (
     <Section tint="gray">
       <p className="mb-2 font-heading text-xs font-semibold uppercase tracking-widest text-primary-500">
-        01 &mdash; Budget
+        01 · Budget
       </p>
       <Heading level={2}>Where your money goes</Heading>
       <Text className="mb-6 max-w-2xl text-gray-600">

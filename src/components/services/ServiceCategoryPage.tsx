@@ -11,22 +11,74 @@ import Section from '../ui/Section';
 import Breadcrumbs from '../ui/Breadcrumbs';
 import { serviceCategories, type Category } from '../../data/yamlLoader';
 import type { CategoryIndex } from '../../data/yamlLoader';
-import {
-  DID_YOU_KNOW,
-  LIFE_MOMENTS,
-  type LifeMoment,
-} from '../../data/servicesShowcase';
+import { DID_YOU_KNOW } from '../../data/servicesShowcase';
 import { EXISTING_GUIDES, FREE_GUIDES } from '../../lib/serviceGuides';
+import * as LucideIcons from 'lucide-react';
 import { cn } from '../../lib/utils';
 import FreeTag from '../ui/FreeTag';
 
-/** Photo for each topic, reusing the Services page photos. */
-const TOPIC_PHOTO: Record<string, LifeMoment['id']> = {
-  'health-services': 'sick',
-  'social-welfare': 'ids',
-  education: 'school',
-  business: 'business',
-  'garbage-waste-disposal': 'street',
+type Banner = {
+  image: string;
+  author: string;
+  license: string;
+  source: string;
+};
+
+const commons = (file: string) =>
+  `https://commons.wikimedia.org/wiki/File:${file}`;
+
+/** Wide banner photo for each topic, all from Wikimedia Commons. */
+const TOPIC_BANNER: Record<string, Banner> = {
+  // Health: no good photo of a Caloocan hospital or health centre on
+  // Wikimedia Commons yet, so it uses the icon banner.
+  'social-welfare': {
+    image: '/images/services/banners/social.jpg',
+    author: 'Ralff Nestor Nacor',
+    license: 'CC BY-SA 4.0',
+    source: commons('Caloocan_City_Hall,_Mar_2026.jpg'),
+  },
+  education: {
+    image: '/images/services/banners/education.jpg',
+    author: 'Lord Ronnie Macabare',
+    license: 'CC BY-SA 4.0',
+    source: commons('Caloocan_High_School.jpg'),
+  },
+  business: {
+    image: '/images/services/banners/business.jpg',
+    author: 'Ralff Nestor Nacor',
+    license: 'CC BY-SA 4.0',
+    source: commons('Bagong_Silang_Public_Market,_Caloocan,_Mar_2025_(1).jpg'),
+  },
+  'garbage-waste-disposal': {
+    image: '/images/services/banners/environment.jpg',
+    author: 'Patrickroque01',
+    license: 'CC BY-SA 4.0',
+    source: commons(
+      'NLEX_Balintawak,_Tullahan_River,_Libis_Baesa_drone_(Caloocan_City;_01-05-2026).jpg'
+    ),
+  },
+  'disaster-preparedness': {
+    image: '/images/services/banners/disaster.jpg',
+    author: 'Judgefloro',
+    license: 'CC0',
+    source: commons('9230Complex_Caloocan_City_Hall_Landmarks_14.jpg'),
+  },
+  'housing-land-use': {
+    image: '/images/services/banners/housing.jpg',
+    author: 'Patrickroque01',
+    license: 'CC BY-SA 4.0',
+    source: commons(
+      'Camarin_Caloocan,_Sacred_Heart_Village_drone_(Quezon_City;_03-07-2026).jpg'
+    ),
+  },
+  'infrastructure-public-works': {
+    image: '/images/services/banners/roads.jpg',
+    author: 'Patrickroque01',
+    license: 'CC BY-SA 4.0',
+    source: commons(
+      'EDSA-Monumento,_MacArthur_Highway_NB_drone_3_(Caloocan_City;_02-07-2026).jpg'
+    ),
+  },
 };
 
 /** "Did you know?" cards that belong with each topic. */
@@ -46,7 +98,9 @@ export default function ServiceCategoryPage({
   category: Category;
   index: CategoryIndex;
 }) {
-  const moment = LIFE_MOMENTS.find(m => m.id === TOPIC_PHOTO[category.slug]);
+  const TopicIcon = LucideIcons[category.icon as keyof typeof LucideIcons] as
+    LucideIcons.LucideIcon | undefined;
+  const moment = TOPIC_BANNER[category.slug];
   const cards = DID_YOU_KNOW.filter(c =>
     (TOPIC_CARDS[category.slug] ?? []).includes(c.id)
   );
@@ -63,7 +117,7 @@ export default function ServiceCategoryPage({
   return (
     <>
       {/* Header */}
-      <Section tint="white" className="pb-8">
+      <Section tint="white" className="pb-6 pt-6 md:pt-8">
         <Breadcrumbs
           className="mb-6"
           items={[
@@ -74,25 +128,41 @@ export default function ServiceCategoryPage({
         />
         <div
           className={cn(
-            'grid items-center gap-6',
-            moment && 'md:grid-cols-[1fr_minmax(0,22rem)] lg:gap-10'
+            'relative flex min-h-[13rem] items-end overflow-hidden rounded-2xl sm:min-h-[15rem]',
+            !moment && 'bg-gradient-to-br from-primary-700 to-primary-900'
           )}
         >
-          <div>
-            <p className="mb-2 font-heading text-xs font-semibold uppercase tracking-widest text-primary-500">
-              Services
-            </p>
-            <h1 className="font-heading text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          {moment ? (
+            <img
+              src={moment.image}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              fetchPriority="high"
+            />
+          ) : (
+            TopicIcon && (
+              <TopicIcon
+                aria-hidden="true"
+                className="absolute -right-6 -top-6 h-48 w-48 text-white/10 sm:h-60 sm:w-60"
+                strokeWidth={1.25}
+              />
+            )
+          )}
+          {moment && (
+            <div className="absolute inset-0 bg-gradient-to-t from-primary-900/90 via-primary-900/50 to-primary-900/0" />
+          )}
+          <div className="relative w-full p-5 sm:p-8">
+            <h1 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">
               {category.category}
             </h1>
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-gray-600">
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
               {category.description}
             </p>
             {guides.length > 0 && (
-              <p className="mt-4 text-sm text-gray-500">
+              <p className="mt-3 text-sm text-white/75">
                 {ready.length > 0 && (
                   <>
-                    <span className="font-semibold text-gray-800">
+                    <span className="font-semibold text-white">
                       {ready.length} {ready.length === 1 ? 'guide' : 'guides'}
                     </span>{' '}
                     ready
@@ -104,26 +174,18 @@ export default function ServiceCategoryPage({
             )}
           </div>
           {moment && (
-            <figure className="order-first md:order-none">
-              <img
-                src={moment.image}
-                alt=""
-                className="aspect-[16/9] w-full rounded-xl object-cover md:aspect-[4/3]"
-                style={{ objectPosition: moment.focus }}
-              />
-              <figcaption className="mt-1.5 text-[10px] text-gray-400">
-                Photo:{' '}
-                <a
-                  href={moment.credit.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-gray-600"
-                >
-                  {moment.credit.author}
-                </a>
-                , {moment.credit.license}, via Wikimedia Commons
-              </figcaption>
-            </figure>
+            <p className="absolute right-3 top-3 rounded bg-black/35 px-1.5 py-0.5 text-[10px] text-white/80 backdrop-blur-sm">
+              Photo:{' '}
+              <a
+                href={moment.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white"
+              >
+                {moment.author}
+              </a>
+              , {moment.license}
+            </p>
           )}
         </div>
       </Section>

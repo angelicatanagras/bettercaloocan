@@ -6,11 +6,11 @@ The City Government of Caloocan publishes a Transparency Seal on its official we
 
 ## Available Documents & Portals
 
-- **Full Disclosure Policy Portal** — Budget and financial disclosure documents required under the DILG's Full Disclosure Policy.
-- **Citizen's Charter** — Step-by-step service standards for frontline government transactions.
-- **Executive Orders** — Issuances from the Office of the City Mayor.
-- **Civil Society Organization (CSO) accreditation** — Records of accredited CSOs participating in local governance.
-- **National Privacy Commission Certificate of Registration** — The city's data privacy compliance registration.
+- **Full Disclosure Policy Portal**: Budget and financial disclosure documents required under the DILG's Full Disclosure Policy.
+- **Citizen's Charter**: Step-by-step service standards for frontline government transactions.
+- **Executive Orders**: Issuances from the Office of the City Mayor.
+- **Civil Society Organization (CSO) accreditation**: Records of accredited CSOs participating in local governance.
+- **National Privacy Commission Certificate of Registration**: The city's data privacy compliance registration.
 - **Local Climate Change Action Plan** (2017–2025)
 - **Local Shelter Plan** (2017–2025)
 - **Local Development Investment Plan** (2020–2022)
@@ -18,7 +18,7 @@ The City Government of Caloocan publishes a Transparency Seal on its official we
 - **Comprehensive Development Plan** (2023–2028)
 - **Ecological Profile** (2025)
 - **Executive-Legislative Agenda** (2023–2025)
-- **Procurement** — Bids and awards records.
+- **Procurement**: Bids and awards records.
 
 ---
 

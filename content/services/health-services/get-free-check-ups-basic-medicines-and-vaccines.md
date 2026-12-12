@@ -1,14 +1,14 @@
 # City Government of Caloocan: Free Health Services
 
-The City Government of Caloocan offers free **check-ups, medicines, and vaccines** through the City Health Department (CHD), barangay health centers, and the city's two government hospitals — Caloocan City Medical Center and Caloocan City North Medical Center.
+The City Government of Caloocan offers free check-ups, medicines, and vaccines through the City Health Department (CHD), barangay health centers, and the city's two government hospitals: Caloocan City Medical Center and Caloocan City North Medical Center.
 
 ---
 
 ## 1. Free Medical Check-ups
 
-| Service              | Where                        | Schedule                                     | Requirements                                              |
-| -------------------- | ---------------------------- | -------------------------------------------- | --------------------------------------------------------- |
-| General consultation | City/Barangay Health Centers | Mon–Fri, 8 AM–5 PM (varies by health center) | Individual Treatment Record (ITR) — issued on first visit |
+| Service              | Where                        | Schedule                                     | Requirements                                             |
+| -------------------- | ---------------------------- | -------------------------------------------- | -------------------------------------------------------- |
+| General consultation | City/Barangay Health Centers | Mon–Fri, 8 AM–5 PM (varies by health center) | Individual Treatment Record (ITR), issued on first visit |
 
 ---
 
@@ -23,11 +23,11 @@ The City Government of Caloocan offers free **check-ups, medicines, and vaccines
 
 ## 3. Free Vaccines & Immunization
 
-| Beneficiary       | Vaccine/Service                                          | Where                                                                                                         | Schedule                                    | Requirements                                |
-| ----------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
-| Children          | BCG, Pentavalent, OPV/IPV, MMR, Hepatitis B, PCV13 (EPI) | Barangay Health Centers                                                                                       | Typically Wednesdays, 8 AM–4 PM             | ECCD card (first-timers can get one onsite) |
-| Pregnant women    | Tetanus Toxoid vaccine + supplements                     | Barangay Health Centers                                                                                       | During prenatal services                    | Proof of pregnancy, ECCD/record             |
-| Animal bite cases | Anti-rabies vaccine (free)                               | Any of the city's 8 Animal Bite Treatment Centers, or the 24-hour center at Caloocan City Medical Center's ER | Mon–Fri, 1 PM–5 PM (ABTCs); 24/7 at CCMC ER | Proof of Caloocan residency                 |
+| Beneficiary       | Vaccine/Service                                                 | Where                                                                                                         | Schedule                                    | Requirements                                |
+| ----------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| Children          | `BCG` `Pentavalent` `OPV/IPV` `MMR` `Hepatitis B` `PCV13` (EPI) | Barangay Health Centers                                                                                       | Typically Wednesdays, 8 AM–4 PM             | ECCD card (first-timers can get one onsite) |
+| Pregnant women    | Tetanus Toxoid vaccine + supplements                            | Barangay Health Centers                                                                                       | During prenatal services                    | Proof of pregnancy, ECCD/record             |
+| Animal bite cases | Anti-rabies vaccine (free)                                      | Any of the city's 8 Animal Bite Treatment Centers, or the 24-hour center at Caloocan City Medical Center's ER | Mon–Fri, 1 PM–5 PM (ABTCs); 24/7 at CCMC ER | Proof of Caloocan residency                 |
 
 ---
 
@@ -44,4 +44,4 @@ The City Government of Caloocan offers free **check-ups, medicines, and vaccines
 **References**
 
 - City Health Department, City Government of Caloocan
-- [Caloocan City offers free animal bite treatments, anti-rabies vaccine for pets](https://mb.com.ph/2024/3/5/caloocan-city-offers-free-animal-bite-treatments-anti-rabies-vaccine-for-pets) — Manila Bulletin, March 2024
+- [Caloocan City offers free animal bite treatments, anti-rabies vaccine for pets](https://mb.com.ph/2024/3/5/caloocan-city-offers-free-animal-bite-treatments-anti-rabies-vaccine-for-pets), Manila Bulletin, March 2024

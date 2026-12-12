@@ -231,14 +231,14 @@ export default function ZoneSelectorSection() {
           transform="uppercase"
           className="mb-0 tracking-wide text-gray-500"
         >
-          03 &mdash; Find your side of the city
+          03 · Find your side of the city
         </Text>
       </div>
       <Heading level={2}>Which Caloocan Are You In?</Heading>
       <Text className="mb-6 max-w-2xl text-gray-600">
-        Caloocan is split into two areas that don&rsquo;t share a border &mdash;
-        part of Quezon City sits in between. Tap your side of the map or type
-        your barangay number.
+        Caloocan is split into two areas that don&rsquo;t share a border. Part
+        of Quezon City sits in between. Tap your side of the map or type your
+        barangay number.
       </Text>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

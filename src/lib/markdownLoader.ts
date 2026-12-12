@@ -47,7 +47,7 @@ export async function loadMarkdownContent(
       );
       data = jsonModule.default;
     } catch {
-      // No companion JSON — that's fine
+      // No companion JSON, that's fine
     }
 
     const module = await import(

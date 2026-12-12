@@ -4,7 +4,7 @@ type SectionTint = 'plain' | 'white' | 'gray' | 'primary' | 'accent' | 'dark';
 type SectionPattern = 'none' | 'dots' | 'lines';
 
 const tintClasses: Record<SectionTint, string> = {
-  plain: 'bg-[#fbf9f6]',
+  plain: 'bg-[#f3f4f6]',
   white: 'bg-white',
   gray: 'bg-[#f3f4f6]',
   primary: 'bg-primary-50',

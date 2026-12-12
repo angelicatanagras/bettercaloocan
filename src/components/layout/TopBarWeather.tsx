@@ -9,7 +9,7 @@ import {
   Sun,
 } from 'lucide-react';
 
-// Caloocan City Hall — verified via OpenStreetMap Nominatim geocoding.
+// Caloocan City Hall, verified via OpenStreetMap Nominatim geocoding.
 const CITY_HALL = { lat: 14.6488536, lon: 120.9906085 };
 
 const WEATHER_URL = `https://api.open-meteo.com/v1/forecast?latitude=${CITY_HALL.lat}&longitude=${CITY_HALL.lon}&current_weather=true&timezone=Asia%2FManila`;

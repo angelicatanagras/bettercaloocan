@@ -28,7 +28,7 @@ export default function CityBudgetDashboard() {
         <StatTile
           label="Not itemized publicly"
           value={formatPesoShort(notItemized)}
-          note={`${percent(notItemized, total)} — needs the full Book of Budget`}
+          note={`${percent(notItemized, total)}, needs the full Book of Budget`}
         />
       </div>
 

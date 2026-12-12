@@ -41,7 +41,7 @@ export default function ServicesSection({
   return (
     <Section tint="white" divider>
       <p className="font-heading text-xs font-semibold uppercase tracking-widest text-primary-500 mb-2">
-        02 &mdash; Services
+        02 · Services
       </p>
       <Heading level={2}>{title || t('services.title')}</Heading>
       <Text className="text-gray-600 mb-6">

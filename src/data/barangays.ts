@@ -6,9 +6,9 @@
 // District/number ranges reconcile exactly against the cited totals:
 // 1st District 64, 2nd District 118, 3rd District 11 = 193.
 //
-// Most barangays are identified by number only — per the source article,
-// "all barangays have corresponding numbers but only a few — mostly in
-// Caloocan's northern part — have corresponding names." No invented names
+// Most barangays are identified by number only, per the source article,
+// "all barangays have corresponding numbers but only a few, mostly in
+// Caloocan's northern part, have corresponding names." No invented names
 // are included here; only the number/district/zone facts that are verified.
 
 export type CaloocanZone = 'South' | 'North';
@@ -35,11 +35,11 @@ function makeBarangays(
 }
 
 export const BARANGAYS: Barangay[] = [
-  // 1st District — South Caloocan portion: 1-4, 77-85, 132-164 (46 barangays)
+  // 1st District, South Caloocan portion: 1-4, 77-85, 132-164 (46 barangays)
   ...makeBarangays(range(1, 4), 1, 'South'),
   ...makeBarangays(range(77, 85), 1, 'South'),
   ...makeBarangays(range(132, 164), 1, 'South'),
-  // 1st District — North Caloocan portion: 165-175, 177, and the six
+  // 1st District, North Caloocan portion: 165-175, 177, and the six
   // barangays created from the August 31, 2024 split of Barangay 176
   // (formerly Bagong Silang, once the most populous barangay in the
   // Philippines). 11 + 6 + 1 = 18 barangays.
@@ -52,11 +52,11 @@ export const BARANGAYS: Barangay[] = [
   ...makeBarangays([177], 1, 'North'),
   // Total 1st District: 46 + 18 = 64 ✓
 
-  // 2nd District — all South Caloocan: 5-76, 86-131 (72 + 46 = 118 barangays)
+  // 2nd District, all South Caloocan: 5-76, 86-131 (72 + 46 = 118 barangays)
   ...makeBarangays(range(5, 76), 2, 'South'),
   ...makeBarangays(range(86, 131), 2, 'South'),
 
-  // 3rd District — all North Caloocan: 178-188 (11 barangays)
+  // 3rd District, all North Caloocan: 178-188 (11 barangays)
   // Created in 2021 (Republic Act No. 11545) from territory formerly
   // part of the 1st District.
   ...makeBarangays(range(178, 188), 3, 'North'),

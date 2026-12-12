@@ -110,8 +110,8 @@ export default function HeroSearchCard() {
         Find a Service
       </h3>
       <p className="mt-2 text-sm text-white/70">
-        Search every service the City of Caloocan offers &mdash; by what
-        you&rsquo;re trying to do, not which office handles it.
+        Search every service the City of Caloocan offers by what you&rsquo;re
+        trying to do,, not which office handles it.
       </p>
 
       <div className="relative mt-4" onBlur={handleBlur}>

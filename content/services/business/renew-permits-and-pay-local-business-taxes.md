@@ -1,132 +1,143 @@
-# Renew Permits and Pay Local Business Taxes — City of Caloocan
+# Renew Permits and Pay Local Business Taxes
 
-Use this guide to renew your **Mayor’s/Business Permit** and **Local Business Taxes (LBT)** with the City Government.
-
----
-
-## Who Must Renew
-
-- All businesses operating in the City of Caloocan: **sole proprietors, partnerships, corporations, NGOs, cooperatives, online sellers with local presence**, and professionals with a business office.
-- Renewal applies to **main office and each branch**.
+Use this guide to renew your Mayor’s Permit (business permit) and pay your Local Business Taxes (LBT) to the City Government.
 
 ---
 
-## When to Renew
+## Who must renew
 
-- **Annual renewal period:** **First 20 days of January** (as provided in the Local Government Code).
-- **Payments:** either **annually** or **quarterly** (1st qtr due during renewal; next quarters usually due on or before the **20th** day of April, July, and October).
-- Late filings incur **surcharges and interest**.
+Every business operating in the City of Caloocan:
 
-> Tip: Prepare your documents **by December** so you can file in the first week of January.
+`Sole proprietors` `Partnerships` `Corporations` `NGOs` `Cooperatives` `Online sellers with a local presence` `Professionals with a business office`
 
----
-
-## What You’ll Need (Typical Requirements)
-
-**Business Information**
-
-- Prior year **Mayor’s/Business Permit** and **Official Receipts**.
-- **DTI/SEC/CDA** registration (whichever applies).
-- **BIR** Certificate of Registration (Form 2303) and **Authority to Print** (if any).
-- **Contract of Lease** / **Tax Declaration** / **Certificate of Occupancy** (as applicable).
-- **Valid IDs** of owner or authorized representative (+ **SPA** or Board Resolution if not the owner).
-
-**Revenue/Tax Basis**
-
-- **Sworn Declaration of Gross Sales/Receipts** for the **preceding year** (or **Audited FS**/**Accountant-certified** FS if applicable).
-- **Inventory list** (selected industries) and **machine/equipment list** (if applicable).
-
-**Regulatory Clearances** (city/BPLO may route you during assessment)
-
-- **Barangay Clearance** (for business).
-- **Sanitary Permit** (Health).
-- **Fire Safety Inspection Certificate (FSIC)** (BFP).
-- **Environmental/Disposal Permits** (if required by the nature of business).
-- **Zoning/Occupancy** updates if there were renovations or transfers.
-
-> Note: Actual required clearances vary by business **nature, size, and risk category**. Bring your **previous permits** to guide the checker.
+Your main office and each branch renew separately.
 
 ---
 
-## Step-by-Step (Walk-In)
+## When to renew
 
-1. **Pre-screening / Queuing**
-   - Go to the **BPLO** at Caloocan City Hall (Ground Floor, City Hall–South) during the renewal period; additional renewal locations are announced each January.
-   - Get your queue number; submit last year’s permit and basic IDs for pre-check.
+- **Renewal period:** the first 20 days of January, as set by the Local Government Code.
+- **Paying:** `Annually` or `Quarterly`. If quarterly, the 1st quarter is due when you renew, and the next quarters are usually due on or before the 20th of April, July and October.
+- **Late filing:** adds surcharges and interest.
 
-2. **Application & Declaration**
-   - Fill out the **Business Renewal Form** and the **Sworn Declaration of Gross Sales/Receipts**.
-   - Declare any **changes** (business name, nature, capitalization, number of employees, floor area, machinery, location).
-
-3. **Regulatory Routing**
-   - The evaluator will route you (if needed) to: **Barangay**, **Sanitary/Health**, **Zoning**, **Environmental**, and **BFP** for assessment/inspection.
-
-4. **Assessment**
-   - **BPLO** computes **Local Business Tax**, **Regulatory Fees**, and **Other Charges** (signage, garbage, sanitary, etc.).
-   - Choose **Annual** or **Quarterly** payment.
-
-5. **Payment**
-   - Pay at the **City Treasurer’s** cashier or accredited payment options (if available).
-   - Receive **Official Receipt(s)**.
-
-6. **Releasing**
-   - Claim your **Mayor’s/Business Permit**, **FSIC/Sanitary**, **Stickers/Plates**, and **Occupational permits** (if issued with the pack).
-   - Post the permit and required notices **conspicuously** at your place of business.
+> Tip: Prepare your documents by December so you can file in the first week of January.
 
 ---
 
-## Online / Hybrid Filing
+## What you’ll need
 
-- Renewal can be filed through the [Caloocan City Web Service Portal](https://online.caloocancity.gov.ph/) — register with your email, activate your account, then submit your renewal application and documents.
-- Prepare **scanned PDFs** of your documents (clear, legible; 1 file per requirement).
-- After online assessment, pay via **LandBank e-payment** or onsite at the **City Treasury Department**, then claim your permit per instructions.
+### Business information
 
-> **BPLO Contact:** Tel. 53365692 / 53365708 · Email: bplo@caloocancity.gov.ph
+- Last year’s Mayor’s Permit and official receipts
+- Registration with `DTI`, `SEC` or `CDA`, whichever applies
+- BIR Certificate of Registration (Form 2303) and Authority to Print, if you have one
+- Contract of lease, tax declaration or certificate of occupancy, as applicable
+- Valid IDs of the owner or authorized representative, plus a Special Power of Attorney (SPA) or board resolution if the representative isn't the owner
 
----
+### Tax basis
 
-## How Your Dues Are Computed
+- Sworn Declaration of Gross Sales/Receipts for the previous year, or audited or accountant-certified financial statements if applicable
+- Inventory list (for some industries) and machine or equipment list, if applicable
 
-- **Local Business Tax (LBT):** Based on **gross sales/receipts** of the prior year and your **business category** (rates and brackets per local tax ordinance).
-- **Regulatory/Service Fees:** e.g., **Sanitary**, **Zoning**, **Garbage**, **Signage**, **Occupational**, and **Fire** fees/clearances.
-- **Other Assessments:** May apply for **delivery vehicles**, **storage/stockrooms**, **machinery**, or **special permits**.
+### Clearances
 
----
+The BPLO may send you to these offices during assessment:
 
-## Penalties for Late Renewal
+- Barangay clearance (for business)
+- Sanitary permit (Health)
+- Fire Safety Inspection Certificate, FSIC (BFP)
+- Environmental or disposal permits, if your type of business needs them
+- Zoning or occupancy updates, if you renovated or moved
 
-- **Surcharge** (commonly up to **25%** of the tax due) **plus** **monthly interest** (commonly up to **2% per month**) until fully paid, subject to the city’s ordinance caps.
-- Possible **closure/tagging** and **inspection findings** if you continue operations without a valid permit.
-
----
-
-## Changes You Must Report
-
-- **Change of address**, **trade/brand name**, **ownership structure**, **business activity**, **floor area**, **machinery**, or **employee count**.
-- **Temporary closure** or **permanent cessation**:
-  - File a **Business Retirement** to stop tax accruals.
-  - Submit **inventory and last day of operation**, settle any **delinquencies**, and surrender old permits/plates.
+> Note: The clearances you need depend on your business's type, size and risk category. Bring your previous permits to guide the checker.
 
 ---
 
-## Practical Tips
+## Renewing in person
 
-- **Bring copies** of everything (and soft copies on a USB/phone).
-- If you had **renovations** or **new equipment**, bring **permits/invoices**—it speeds up Zoning/BFP review.
-- **Coordinate early** with your **lessor** for building-related documents (occupancy, fire compliance).
-- For **food/health businesses**, schedule **Sanitary inspections** early; ensure staff have updated **health cards** if required.
-- Keep a **renewal calendar**: Q2/Q3/Q4 due dates if you chose quarterly.
+Follow these steps at City Hall. To renew online instead, see [Renewing online](#renewing-online).
+
+## Step 1: Get in the queue
+
+- Go to the Business Permit and Licensing Office (BPLO) at Caloocan City Hall (Ground Floor, City Hall South) during the renewal period. Extra renewal sites are announced each January.
+- Get a queue number and hand in last year’s permit and your IDs for a pre-check.
+
+## Step 2: Fill out the forms
+
+- Fill out the Business Renewal Form and the Sworn Declaration of Gross Sales/Receipts.
+- Declare any changes: business name, type of business, capital, number of employees, floor area, machinery or location.
+
+## Step 3: Go through clearances
+
+If needed, the evaluator sends you to `Barangay` `Sanitary/Health` `Zoning` `Environmental` `BFP` for assessment or inspection.
+
+## Step 4: Get your assessment
+
+- The BPLO computes your Local Business Tax, regulatory fees and other charges (signage, garbage, sanitary and so on).
+- Choose to pay `Annually` or `Quarterly`.
+
+## Step 5: Pay
+
+- Pay at the City Treasurer’s cashier, or through accredited payment options if available.
+- Keep your official receipts.
+
+## Step 6: Claim your permit
+
+- Claim your Mayor’s Permit, FSIC and sanitary permit, stickers or plates, and occupational permits if they come with the pack.
+- Post your permit and required notices where customers can see them.
 
 ---
 
-## Quick Checklist (Print This)
+## Renewing online
 
-- [ ] Last year’s **Mayor’s/Business Permit** and **ORs**
-- [ ] **DTI/SEC/CDA** registration & **BIR 2303**
-- [ ] **Lease/Occupancy**/Tax Declaration (as applicable)
-- [ ] **Sworn Gross Sales/Receipts** (prev. year) / **FS**
-- [ ] **Barangay Clearance** (business)
-- [ ] **Sanitary** & **FSIC** (and other routed clearances)
-- [ ] **Valid ID** / **SPA or Board Resolution** for representative
-- [ ] Payment (cash/card) for **taxes & fees**
-- [ ] Collect **Permit**, **Stickers/Plates**, post on site
+- File through the [Caloocan City Web Service Portal](https://online.caloocancity.gov.ph/): register with your email, activate your account, then submit your renewal and documents.
+- Prepare clear scanned PDFs, one file per requirement.
+- After the online assessment, pay through LandBank e-payment or at the City Treasury Department, then claim your permit as instructed.
+
+> **BPLO contact:** Tel. 53365692 / 53365708 · Email: bplo@caloocancity.gov.ph
+
+---
+
+## How your dues are computed
+
+- **Local Business Tax (LBT):** based on last year's gross sales or receipts and your business category, using the rates in the local tax ordinance.
+- **Regulatory and service fees:** for example sanitary, zoning, garbage, signage, occupational and fire fees.
+- **Other assessments:** may apply for delivery vehicles, storage rooms, machinery or special permits.
+
+---
+
+## Penalties for late renewal
+
+- **Surcharge and interest:** commonly up to 25% of the tax due, plus up to 2% interest a month until fully paid, subject to the city ordinance's limits.
+- **Closure:** your business may be closed or tagged if it keeps operating without a valid permit.
+
+---
+
+## Changes you must report
+
+- **Changes to your business:** address, trade or brand name, ownership, business activity, floor area, machinery or number of employees.
+- **Closing temporarily or for good:** file a Business Retirement so taxes stop adding up. Submit your inventory and last day of operation, settle any unpaid dues, and surrender your old permits and plates.
+
+---
+
+## Practical tips
+
+- Bring copies of everything, plus soft copies on a USB or your phone.
+- If you renovated or bought new equipment, bring the permits or invoices. It speeds up the zoning and fire review.
+- Ask your landlord early for building documents, like occupancy and fire compliance.
+- For food and health businesses, book sanitary inspections early and make sure staff have updated health cards if required.
+- If you pay quarterly, put the Q2, Q3 and Q4 due dates in your calendar.
+
+---
+
+## Checklist
+
+- [ ] Last year’s Mayor’s Permit and official receipts
+- [ ] DTI, SEC or CDA registration, and BIR Form 2303
+- [ ] Lease, occupancy or tax declaration, as applicable
+- [ ] Sworn declaration of last year's gross sales, or financial statements
+- [ ] Barangay clearance (business)
+- [ ] Sanitary permit and FSIC, plus any other clearances you were sent to
+- [ ] Valid ID, and SPA or board resolution for a representative
+- [ ] Payment for taxes and fees
+- [ ] Collect your permit and stickers or plates, and post them at your business

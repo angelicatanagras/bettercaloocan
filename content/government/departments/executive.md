@@ -159,7 +159,7 @@ Caloocan City, Metro Manila, 1400
 (02) 8288-5716
 
 **Email:**
-Not publicly listed — contact the Office of the Mayor by phone or through the official website.
+Not publicly listed. Contact the Office of the Mayor by phone or through the official website.
 
 **Website:**
 [caloocancity.gov.ph](https://caloocancity.gov.ph)

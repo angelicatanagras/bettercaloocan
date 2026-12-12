@@ -50,12 +50,12 @@ const Barangays: React.FC = () => {
         <Text className="text-gray-600 mb-4 max-w-3xl">
           {import.meta.env.VITE_GOVERNMENT_NAME} is divided into{' '}
           {BARANGAY_NOTES.totalCount} barangays across 3 legislative districts.
-          Most barangays are identified by number only — few have separate
-          names. Barangay {BARANGAY_NOTES.zeroPopulationBarangay} is the only
-          barangay with zero recorded population (2024 census), and former
-          Barangay {BARANGAY_NOTES.splitBarangay.former} was split into six
-          barangays ({BARANGAY_NOTES.splitBarangay.into.join(', ')}) following a
-          plebiscite on {BARANGAY_NOTES.splitBarangay.date}.
+          Most barangays are identified by number only; few have separate names.
+          Barangay {BARANGAY_NOTES.zeroPopulationBarangay} is the only barangay
+          with zero recorded population (2024 census), and former Barangay{' '}
+          {BARANGAY_NOTES.splitBarangay.former} was split into six barangays (
+          {BARANGAY_NOTES.splitBarangay.into.join(', ')}) following a plebiscite
+          on {BARANGAY_NOTES.splitBarangay.date}.
         </Text>
 
         <div className="relative max-w-sm mb-8">

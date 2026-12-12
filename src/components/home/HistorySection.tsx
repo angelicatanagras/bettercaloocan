@@ -49,7 +49,7 @@ export default function HistorySection() {
   return (
     <Section tint="white" divider>
       <p className="font-heading text-xs font-semibold uppercase tracking-widest text-primary-500 mb-2">
-        04 &mdash; History
+        04 · History
       </p>
       <div className="flex items-center gap-2 mb-4">
         <BookOpen className="h-5 w-5 text-primary-500" />
@@ -104,8 +104,8 @@ export default function HistorySection() {
                   <Text size="sm" className="text-gray-600 mb-0 max-w-none">
                     Before today&rsquo;s boundaries, &ldquo;Caloocan&rdquo;
                     named a much wider area that included Balintawak and Pugad
-                    Lawin &mdash; the sites tied to the Katipunan&rsquo;s 1896
-                    uprising against Spain.
+                    Lawin, the sites tied to the Katipunan&rsquo;s 1896 uprising
+                    against Spain.
                   </Text>
                 </div>
               </div>

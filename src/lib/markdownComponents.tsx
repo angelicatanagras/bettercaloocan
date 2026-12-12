@@ -50,15 +50,33 @@ export function createMarkdownComponents(theme: TypographyTheme) {
     h2: ({
       children,
       ...props
-    }: { children?: ReactNode } & HTMLAttributes<HTMLHeadingElement>) => (
-      <h2
-        id={headingId(textOf(children))}
-        className={`${theme.components.h2} scroll-mt-28`}
-        {...props}
-      >
-        {children}
-      </h2>
-    ),
+    }: { children?: ReactNode } & HTMLAttributes<HTMLHeadingElement>) => {
+      const label = textOf(children);
+      const step = label.match(/^Step\s+(\d+)\s*[:.]\s*(.*)$/i);
+      if (step) {
+        return (
+          <h2
+            id={headingId(label)}
+            className="guide-step-title scroll-mt-28 font-heading text-lg font-semibold leading-snug tracking-tight text-gray-900 sm:text-xl"
+            {...props}
+          >
+            <span className="block text-xs font-semibold uppercase tracking-widest text-primary-600">
+              Step {step[1]}
+            </span>
+            {step[2]}
+          </h2>
+        );
+      }
+      return (
+        <h2
+          id={headingId(label)}
+          className={`${theme.components.h2} scroll-mt-28`}
+          {...props}
+        >
+          {children}
+        </h2>
+      );
+    },
     h3: ({
       children,
       ...props
@@ -234,6 +252,16 @@ export function createMarkdownComponents(theme: TypographyTheme) {
     } & HTMLAttributes<HTMLElement>) => {
       // Check if it's inline code or code block
       const isInline = !className?.includes('language-');
+      const label = textOf(children);
+      // `Sole proprietors` renders as a soft tag; anything that looks like a
+      // web address or path keeps the code style.
+      if (isInline && !/[.@_]|^\//.test(label)) {
+        return (
+          <span className="mx-0.5 my-0.5 inline-block rounded-md bg-primary-50 px-1.5 py-px align-baseline text-[0.92em] font-medium leading-snug text-primary-800 ring-1 ring-inset ring-primary-100">
+            {children}
+          </span>
+        );
+      }
       return isInline ? (
         <code className={theme.components.code} {...props}>
           {children}

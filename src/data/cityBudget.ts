@@ -1,6 +1,6 @@
 // Caloocan City FY2025 Annual Budget, as reported in public sources.
 // Mirrors the figures in content/government/reports-and-statistics/budget.md;
-// update both together. Only offices named in public reporting are listed —
+// update both together. Only offices named in public reporting are listed;
 // the rest of the budget has not been itemized publicly.
 
 export interface CityBudgetOffice {
@@ -29,11 +29,11 @@ export const CITY_BUDGET = {
   ] satisfies CityBudgetOffice[],
   sources: [
     {
-      label: 'Tribune — Caloocan earmarks 2025 budget',
+      label: 'Tribune: Caloocan earmarks 2025 budget',
       url: 'https://tribune.net.ph/2024/10/22/caloocan-earmarks-2025-budget',
     },
     {
-      label: 'Politiko — VM Karina Teh turns over the 2025 budget ordinance',
+      label: 'Politiko: VM Karina Teh turns over the 2025 budget ordinance',
       url: 'https://metromanila.politiko.com.ph/2024/10/17/vice-mayor-karina-teh-turns-over-caloocans-2025-budget-ordinance-to-mayor-along-malapitan/headlines/',
     },
   ],

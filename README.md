@@ -178,8 +178,8 @@ src/
 
 ## 👥 Contributors
 
-- **[iyanski](https://github.com/iyanski)** — Project creator and maintainer
-- **[Nicu Listana](https://github.com/niculistana)** — Contributor
+- **[iyanski](https://github.com/iyanski)**: Project creator and maintainer
+- **[Nicu Listana](https://github.com/niculistana)**: Contributor
 
 ## 🤝 Contributing
 

@@ -120,3 +120,67 @@
 .task-list-item {
   @apply text-base text-gray-700 leading-relaxed relative flex items-start gap-3 font-sans rounded-md mb-5 transition-all duration-200 border border-transparent cursor-pointer items-center;
 }
+
+/* Guides written as "## Step N: …" (see src/lib/rehypeSteps.ts) */
+.markdown-content .guide-steps {
+  list-style: none;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+}
+.markdown-content .guide-step {
+  position: relative;
+  padding: 0 0 1.5rem 3.25rem;
+  margin: 0;
+}
+.markdown-content .guide-step::before {
+  content: attr(data-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: var(--color-primary-700);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 0 0 4px #fff;
+}
+.markdown-content .guide-step::after {
+  content: '';
+  position: absolute;
+  left: calc(1.125rem - 1px);
+  top: 2.5rem;
+  bottom: 0.25rem;
+  width: 2px;
+  background: var(--color-primary-100);
+}
+.markdown-content .guide-step:last-child {
+  padding-bottom: 0.5rem;
+}
+.markdown-content .guide-step:last-child::after {
+  display: none;
+}
+.markdown-content .guide-step > .guide-step-title {
+  margin: 0.1rem 0 0.75rem;
+}
+.markdown-content .guide-step > :last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 639px) {
+  .markdown-content .guide-step {
+    padding-left: 2.75rem;
+  }
+  .markdown-content .guide-step::before {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.875rem;
+  }
+  .markdown-content .guide-step::after {
+    left: calc(1rem - 1px);
+    top: 2.25rem;
+  }
+}

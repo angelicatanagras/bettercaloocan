@@ -505,7 +505,7 @@ export default function NationalDashboard() {
                   </td>
                   <td className="px-4 py-3 text-gray-600">{p.type}</td>
                   <td className="px-4 py-3 whitespace-nowrap text-gray-600">
-                    {p.barangays.length ? p.barangays.join(', ') : '—'}
+                    {p.barangays.length ? p.barangays.join(', ') : 'Not stated'}
                   </td>
                   <td className="px-4 py-3 text-right whitespace-nowrap tabular-nums">
                     {formatPeso(p.nep_php)}
@@ -514,7 +514,7 @@ export default function NationalDashboard() {
                     {formatPeso(p.hgab3_php)}
                   </td>
                   <td className="px-4 py-3 text-gray-600">
-                    {p.status_label ?? '—'}
+                    {p.status_label ?? 'Not stated'}
                   </td>
                 </tr>
               ))}

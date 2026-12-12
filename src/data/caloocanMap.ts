@@ -1,6 +1,6 @@
 // Outline of Caloocan City's two separate parts, projected into a
 // 0–100 box (north up). Traced from the OpenStreetMap administrative
-// boundary — map data © OpenStreetMap contributors, ODbL. Shared by the
+// boundary, map data © OpenStreetMap contributors, ODbL. Shared by the
 // logo and the "Which Caloocan are you in?" picker.
 
 export const CALOOCAN_MAP_VIEWBOX = '-2 -2 104 104';

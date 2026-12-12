@@ -1,6 +1,6 @@
 // Content for the Services landing page: "Did you know?" cards and
 // life-moment groups. Every "Did you know?" card cites the law or official
-// programme it comes from — keep it that way when adding new ones.
+// programme it comes from, keep it that way when adding new ones.
 
 export interface Source {
   label: string;

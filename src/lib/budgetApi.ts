@@ -98,7 +98,7 @@ const pesoFormatter = new Intl.NumberFormat('en-PH', {
 });
 
 export function formatPeso(amount: number | null): string {
-  return amount === null ? '—' : pesoFormatter.format(amount);
+  return amount === null ? 'None' : pesoFormatter.format(amount);
 }
 
 /** Short form for summary figures, e.g. ₱2.96B or ₱885K. */

@@ -14,7 +14,7 @@ interface CaloocanLogoProps {
  * BetterCaloocan logo mark: the Katipunan sun rising between North and
  * South Caloocan. Caloocan is the cradle of the Katipunan; the city's two
  * separate parts are drawn from the OpenStreetMap administrative boundary
- * (relation "Caloocan", Metro Manila) — map data © OpenStreetMap
+ * (relation "Caloocan", Metro Manila), map data © OpenStreetMap
  * contributors, ODbL.
  */
 export function CaloocanLogo({ className, mono, title }: CaloocanLogoProps) {

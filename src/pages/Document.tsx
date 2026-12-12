@@ -12,6 +12,7 @@ import {
   type MarkdownContent,
 } from '../lib/markdownLoader';
 import { createMarkdownComponents } from '../lib/markdownComponents';
+import rehypeSteps from '../lib/rehypeSteps';
 import GuideSidebar from '../components/services/GuideSidebar';
 import FreeTag from '../components/ui/FreeTag';
 import { FREE_GUIDES } from '../lib/serviceGuides';
@@ -225,6 +226,7 @@ export default function Document({
               )}
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeSteps]}
               components={markdownComponents}
             >
               {markdownContent.content}
