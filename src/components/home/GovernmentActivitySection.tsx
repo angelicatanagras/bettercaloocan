@@ -44,7 +44,7 @@ export default function GovernmentActivitySection({
   const displayedCategories = governmentCategories.categories as Category[];
 
   return (
-    <Section id="#government" tint="primary">
+    <Section id="#government" tint="white">
       <p className="font-heading text-xs font-semibold uppercase tracking-widest text-primary-500 mb-2">
         {eyebrow}
       </p>
@@ -61,20 +61,20 @@ export default function GovernmentActivitySection({
             className="overflow-hidden bg-white p-0 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
           >
             <Link to={`/government/${category.slug}`} className="block">
-              <div className="relative flex h-28 items-center justify-center overflow-hidden bg-gradient-to-br from-primary-600 to-primary-800">
+              <div className="relative flex h-28 items-center justify-center overflow-hidden bg-primary-50">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 opacity-20"
+                  className="absolute inset-0 text-primary-300 opacity-40"
                   style={{
                     backgroundImage:
-                      'radial-gradient(white 1.4px, transparent 1.4px)',
+                      'radial-gradient(currentColor 1.4px, transparent 1.4px)',
                     backgroundSize: '16px 16px',
                   }}
                 />
-                <span className="absolute left-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-xs font-bold text-primary-700">
+                <span className="absolute left-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-primary-700">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/40 text-white">
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-primary-200 bg-white text-primary-600">
                   {getIcon(category.icon, 'h-7 w-7')}
                 </div>
               </div>

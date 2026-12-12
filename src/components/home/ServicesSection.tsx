@@ -39,7 +39,7 @@ export default function ServicesSection({
   const displayedCategories = serviceCategories.categories as Category[];
 
   return (
-    <Section tint="primary">
+    <Section tint="white">
       <p className="font-heading text-xs font-semibold uppercase tracking-widest text-primary-500 mb-2">
         02 &mdash; Services
       </p>
@@ -53,9 +53,9 @@ export default function ServicesSection({
           <Link
             key={category.slug}
             to={`/services/${category.slug}`}
-            className="block rounded-xl bg-white p-5 border border-primary-100 transition-shadow duration-200 hover:shadow-md"
+            className="block rounded-xl bg-white p-5 border border-gray-200 transition-shadow duration-200 hover:shadow-md"
           >
-            <div className="bg-primary-100 text-primary-600 h-10 w-10 flex items-center justify-center rounded-lg shrink-0 mb-3">
+            <div className="bg-gray-100 text-primary-600 h-10 w-10 flex items-center justify-center rounded-lg shrink-0 mb-3">
               {getIcon(category.icon)}
             </div>
             <h3 className="text-base font-semibold text-gray-900 mb-1.5">
