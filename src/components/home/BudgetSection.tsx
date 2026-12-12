@@ -21,7 +21,7 @@ import {
 import { analyzeProjects, groupBy } from '../../lib/budgetAnalysis';
 
 const TOP_OFFICES = 3;
-const CARD = 'flex flex-col rounded-xl border border-primary-100 bg-white p-5';
+const CARD = 'flex flex-col rounded-xl border border-gray-200 bg-white p-5';
 const MINI_CHART = 'border-0 bg-transparent p-0 sm:p-0 mt-4';
 
 const barangaySort = (a: string, b: string) =>
@@ -58,7 +58,7 @@ export default function BudgetSection() {
     .slice(0, TOP_OFFICES);
 
   return (
-    <Section>
+    <Section tint="gray">
       <p className="mb-2 font-heading text-xs font-semibold uppercase tracking-widest text-primary-500">
         01 &mdash; Budget
       </p>

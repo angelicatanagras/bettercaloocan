@@ -16,7 +16,7 @@ const OFFICIALS: Official[] = [
 
 export default function LeadershipSection() {
   return (
-    <Section>
+    <Section tint="gray">
       <p className="font-heading text-xs font-semibold uppercase tracking-widest text-primary-500 mb-2">
         05 &mdash; Leadership
       </p>

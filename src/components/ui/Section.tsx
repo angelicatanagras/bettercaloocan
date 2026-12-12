@@ -1,11 +1,12 @@
 import { cn } from '../../lib/utils';
 
-type SectionTint = 'plain' | 'white' | 'primary' | 'accent' | 'dark';
+type SectionTint = 'plain' | 'white' | 'gray' | 'primary' | 'accent' | 'dark';
 type SectionPattern = 'none' | 'dots' | 'lines';
 
 const tintClasses: Record<SectionTint, string> = {
   plain: 'bg-[#fbf9f6]',
   white: 'bg-white',
+  gray: 'bg-[#f3f4f6]',
   primary: 'bg-primary-50',
   accent: 'bg-accent-50',
   dark: 'bg-primary-900 text-white',
