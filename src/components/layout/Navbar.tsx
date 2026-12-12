@@ -4,11 +4,20 @@ import { CaloocanLogo } from '../icons/CaloocanLogo';
 import TopBarWeather from './TopBarWeather';
 import { mainNavigation } from '../../data/navigation';
 import type { LanguageType } from '../../types/index';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from '../../i18n/languages';
 
 const Navbar: React.FC = () => {
+  const { pathname } = useLocation();
+  // Projects lives under /government, so don't light up Government there too.
+  const isShadowed = (href: string) =>
+    mainNavigation.some(
+      other =>
+        other.href !== href &&
+        other.href.startsWith(href + '/') &&
+        pathname.startsWith(other.href)
+    );
   const [isOpen, setIsOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const { t, i18n } = useTranslation('common');
@@ -117,7 +126,7 @@ const Navbar: React.FC = () => {
                   end={item.href === '/'}
                   className={({ isActive }) =>
                     `flex items-center rounded-full px-3 py-1.5 font-medium transition-colors duration-150 hover:bg-accent-50 hover:text-primary-700 ${
-                      isActive
+                      isActive && item.href !== '/' && !isShadowed(item.href)
                         ? 'bg-accent-50 text-primary-700'
                         : 'text-gray-700'
                     }`
