@@ -4,68 +4,123 @@ import { ArrowRight, Mail } from 'lucide-react';
 import { Text } from '../ui/Text';
 import HeroSearchCard from './HeroSearchCard';
 
+const PHOTO_CREDIT = {
+  author: 'Ralff Nestor Nacor',
+  source:
+    'https://commons.wikimedia.org/wiki/File:Bonifacio_Monument_%26_Jeepneys,_Caloocan,_May_2026.jpg',
+  license: 'CC BY-SA 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+};
+
 export default function Hero() {
   const { t } = useTranslation();
   return (
-    <div className="relative bg-gradient-to-br from-primary-700 via-primary-800 to-primary-900 text-white py-14 md:py-24">
+    <section className="relative isolate overflow-hidden bg-primary-900 text-white">
+      {/* Background photo: the Bonifacio Monument (Monumento) */}
+      <img
+        src="/images/hero-monumento.jpg"
+        srcSet="/images/hero-monumento-1200.jpg 1200w, /images/hero-monumento.jpg 2000w"
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_35%]"
+      />
+      {/* Maroon overlay: solid behind the text, clear over the monument */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 text-white opacity-[0.06]"
-        style={{
-          backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-        }}
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-900/95 via-primary-900/85 to-primary-900/55 lg:via-primary-900/70 lg:to-primary-900/0"
       />
-      <div className="container relative mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          {/* Left section with title and CTAs */}
-          <div className="animate-fade-in">
-            <Text
-              transform="uppercase"
-              className="text-accent-300 font-heading text-xs font-semibold tracking-widest mb-3"
-            >
-              City of Caloocan · Metro Manila
-            </Text>
-            <h1 className="font-heading font-bold leading-[1.05] tracking-tight text-3xl md:text-4xl lg:text-5xl text-balance">
-              <span className="block text-white/70 text-xl md:text-2xl font-semibold mb-1">
-                Welcome to
-              </span>
-              City of{' '}
-              <span className="text-accent-300">
-                {import.meta.env.VITE_GOVERNMENT_NAME?.replace(
-                  'City of ',
-                  ''
-                ) || 'Caloocan'}
-              </span>
-            </h1>
-            <Text className="text-white/80 mt-4 max-w-md">
-              {t('hero.subtitle')}
-            </Text>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-900/60 via-transparent to-transparent"
+      />
 
-            <div className="flex flex-wrap items-center gap-3 mt-7">
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 rounded-md bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-accent-400 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-300"
-              >
-                Browse all services
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/government/departments/executive"
-                className="inline-flex items-center gap-2 rounded-md border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/10 hover:border-white/70 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <Mail className="h-4 w-4" />
-                Contact Us
-              </Link>
-            </div>
+      <div className="container relative mx-auto px-4 pt-14 pb-36 md:pt-20 md:pb-44">
+        <div className="max-w-xl animate-fade-in">
+          <h1 className="font-logo font-extrabold leading-[1.02] tracking-tight">
+            <span className="block text-xl font-semibold text-white/75 md:text-2xl">
+              Welcome to
+            </span>
+            <span className="block text-4xl md:text-5xl lg:text-6xl">
+              Better<span className="text-[#e0a526]">Caloocan</span>
+            </span>
+          </h1>
+          <p className="mt-3 font-heading text-sm font-semibold uppercase tracking-widest text-[#f0c55e]">
+            Cradle of the Katipunan · Metro Manila
+          </p>
+          <Text className="mt-4 max-w-md text-white/85">
+            {t('hero.subtitle')}
+          </Text>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 rounded-md bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-400 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-300"
+            >
+              Browse all services
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/government/departments/executive"
+              className="inline-flex items-center gap-2 rounded-md border border-white/50 bg-black/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/80 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <Mail className="h-4 w-4" />
+              Contact Us
+            </Link>
           </div>
 
-          {/* Right section with quick service search */}
-          <div className="animate-fade-in">
+          <div className="mt-8">
             <HeroSearchCard />
           </div>
         </div>
       </div>
-    </div>
+
+      <p className="absolute right-4 bottom-[88px] z-10 text-[11px] text-white/70 md:bottom-[120px]">
+        Photo:{' '}
+        <a
+          href={PHOTO_CREDIT.source}
+          title="Original photo on Wikimedia Commons (cropped and tinted here)"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-white"
+        >
+          {PHOTO_CREDIT.author}
+        </a>
+        ,{' '}
+        <a
+          href={PHOTO_CREDIT.licenseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-white"
+        >
+          {PHOTO_CREDIT.license}
+        </a>
+        , via Wikimedia Commons
+      </p>
+
+      {/* Layered waves in the logo's colours, ending in the stats bar maroon */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 bottom-0 h-20 w-full md:h-28"
+      >
+        <path
+          fill="#e0a526"
+          fillOpacity="0.55"
+          d="M0 34C180 70 360 96 620 82S1060 18 1260 14 1440 30 1440 30V120H0Z"
+        />
+        <path
+          className="fill-primary-600"
+          fillOpacity="0.9"
+          d="M0 58C210 92 420 110 680 96S1080 40 1270 38 1440 54 1440 54V120H0Z"
+        />
+        <path
+          className="fill-primary-900"
+          d="M0 84C230 108 450 120 700 112S1090 72 1280 70 1440 80 1440 80V120H0Z"
+        />
+      </svg>
+    </section>
   );
 }
