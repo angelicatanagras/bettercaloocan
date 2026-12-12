@@ -39,7 +39,7 @@ const Navbar: React.FC = () => {
       <div className="border-b border-gray-200">
         <div className="container mx-auto px-4 flex justify-between items-center gap-4 h-10">
           <TopBarWeather />
-          <div className="ml-auto flex items-center space-x-4">
+          <div className="ml-auto flex items-center gap-3 whitespace-nowrap sm:gap-4">
             <a
               href="https://bettergov.ph/join-us"
               className="text-xs text-primary-600 hover:text-primary-700 font-semibold transition-colors"
@@ -49,14 +49,14 @@ const Navbar: React.FC = () => {
             </a>
             <a
               href="https://bettergov.ph/about"
-              className="text-xs text-gray-800 hover:text-primary-600 transition-colors"
+              className="hidden sm:inline text-xs text-gray-800 hover:text-primary-600 transition-colors"
               target="_blank"
             >
               About BetterGov
             </a>
             <a
               href="https://www.gov.ph"
-              className="text-xs text-gray-800 hover:text-primary-600 transition-colors"
+              className="hidden sm:inline text-xs text-gray-800 hover:text-primary-600 transition-colors"
               target="_blank"
             >
               Official Gov.ph
@@ -267,6 +267,24 @@ const Navbar: React.FC = () => {
           >
             Sitemap
           </Link>
+          <div className="flex gap-4 border-t border-gray-200 px-4 py-3 sm:hidden">
+            <a
+              href="https://bettergov.ph/about"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-gray-700 hover:text-primary-600"
+            >
+              About BetterGov
+            </a>
+            <a
+              href="https://www.gov.ph"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-gray-700 hover:text-primary-600"
+            >
+              Official Gov.ph
+            </a>
+          </div>
           <div className="px-4 py-3 border-t border-gray-200">
             <div className="flex items-center">
               <Globe className="h-5 w-5 text-gray-800 mr-2" />

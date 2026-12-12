@@ -50,6 +50,15 @@ const filterParsers = {
 type Dimension = 'type' | 'district' | 'barangay' | 'status';
 type SortKey = 'title' | 'type' | 'barangay' | 'nep' | 'house' | 'status';
 
+const MOBILE_SORTS: { value: string; label: string }[] = [
+  { value: 'house:desc', label: 'House bill, highest first' },
+  { value: 'nep:desc', label: 'Proposal (NEP), highest first' },
+  { value: 'house:asc', label: 'House bill, lowest first' },
+  { value: 'title:asc', label: 'Project name, A–Z' },
+  { value: 'barangay:asc', label: 'Barangay' },
+  { value: 'type:asc', label: 'Type of work' },
+];
+
 const PAGE_SIZE = 15;
 
 const barangayLabel = (b: string) => `Barangay ${b}`;
@@ -373,7 +382,71 @@ export default function NationalDashboard() {
             {sortedRows.length}
           </p>
         </div>
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-3 flex items-center gap-2 px-4 md:hidden">
+          <span id="mobile-sort-label" className="text-xs text-gray-600">
+            Sort by
+          </span>
+          <Select
+            value={`${sort.key}:${sort.desc ? 'desc' : 'asc'}`}
+            onValueChange={v => {
+              const [key, dir] = v.split(':');
+              setSort({ key: key as SortKey, desc: dir === 'desc' });
+            }}
+          >
+            <SelectTrigger
+              aria-labelledby="mobile-sort-label"
+              className="h-8 flex-1 text-xs"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {MOBILE_SORTS.map(o => (
+                <SelectItem key={o.value} value={o.value}>
+                  {o.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <ul className="mt-3 divide-y divide-gray-100 border-t border-gray-200 md:hidden">
+          {sortedRows.slice(0, visible).map(p => (
+            <li key={`${p.dataset}-${p.id}`} className="px-4 py-3">
+              {p.url ? (
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm leading-snug text-primary-700 hover:underline"
+                >
+                  {p.title}
+                  <ExternalLink className="ml-1 inline h-3 w-3" />
+                </a>
+              ) : (
+                <p className="text-sm leading-snug text-gray-900">{p.title}</p>
+              )}
+              <p className="mt-1 text-xs text-gray-500">
+                {p.type}
+                {p.barangays.length > 0 && ` · Brgy. ${p.barangays.join(', ')}`}
+                {p.status_label && ` · ${p.status_label}`}
+              </p>
+              <dl className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <dt className="text-gray-500">Proposal (NEP)</dt>
+                  <dd className="font-semibold tabular-nums text-gray-900">
+                    {formatPeso(p.nep_php)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-gray-500">House bill</dt>
+                  <dd className="font-semibold tabular-nums text-gray-900">
+                    {formatPeso(p.hgab3_php)}
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-3 hidden overflow-x-auto md:block">
           <table className="min-w-full text-sm">
             <thead className="border-y border-gray-200 bg-gray-50 text-left text-gray-700">
               <tr>

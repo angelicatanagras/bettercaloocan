@@ -99,7 +99,7 @@ export default function BarList({
                   <span
                     className={cn(
                       'text-sm',
-                      wrapLabels ? 'leading-snug' : 'truncate',
+                      wrapLabels ? 'leading-snug' : 'leading-snug sm:truncate',
                       selected
                         ? 'font-semibold text-gray-900'
                         : 'text-gray-700',
