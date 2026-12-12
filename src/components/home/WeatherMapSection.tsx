@@ -131,7 +131,7 @@ export default function WeatherMapSection() {
   return (
     <Section tint="primary" pattern="dots">
       <p className="font-heading text-xs font-semibold uppercase tracking-widest text-primary-500 mb-2">
-        02 &mdash; Weather &amp; Map
+        03 &mdash; Weather &amp; Map
       </p>
       <Heading level={2} className="font-normal">
         Weather and Map of Caloocan
